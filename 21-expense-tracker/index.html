@@ -26,23 +26,21 @@
   `peer-checked` mewarnai kotaknya, `group-has-checked` menjangkau turun ke teksnya.
 -->
 
-<body class="min-h-dvh bg-stone-100 text-neutral-900 antialiased sm:py-10">
+<body>
 
-  <div class="mx-auto w-full max-w-2xl px-4 sm:px-6">
+  <div>
 
     <!-- ================= HEADER ================= -->
-    <header class="pt-8 sm:pt-0">
-      <div class="flex items-start justify-between gap-4">
-        <div class="min-w-0">
-          <p class="text-sm font-medium text-indigo-700">Maret 2025 · 9 catatan</p>
-          <h1 class="mt-1 text-2xl font-bold tracking-tight text-balance sm:text-3xl">Ke mana uangnya pergi</h1>
+    <header>
+      <div>
+        <div>
+          <p>Maret 2025 · 9 catatan</p>
+          <h1>Ke mana uangnya pergi</h1>
         </div>
         <!-- stepper bulan: dua ketukan, tanpa dropdown yang perlu ditata -->
-        <div class="flex shrink-0 items-center gap-1 rounded-full border border-neutral-200 bg-white p-1">
-          <button type="button" aria-label="Bulan sebelumnya"
-            class="grid size-7 place-items-center rounded-full text-sm text-neutral-500 transition hover:bg-stone-100 hover:text-neutral-900">❮</button>
-          <button type="button" aria-label="Bulan berikutnya"
-            class="grid size-7 place-items-center rounded-full text-sm text-neutral-500 transition hover:bg-stone-100 hover:text-neutral-900">❯</button>
+        <div>
+          <button type="button" aria-label="Bulan sebelumnya">❮</button>
+          <button type="button" aria-label="Bulan berikutnya">❯</button>
         </div>
       </div>
 
@@ -50,28 +48,28 @@
            Pasangan sejajar baseline: lambang mata uang kecil, angkanya
            tidak. `items-baseline` menjaga keduanya di garis yang sama berapa pun
            besar angkanya. -->
-      <section class="mt-5 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm sm:p-6">
-        <div class="flex items-end justify-between gap-4">
-          <div class="min-w-0">
-            <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Terpakai sejauh ini</p>
-            <p class="mt-1 flex items-baseline gap-1.5">
-              <span class="text-sm font-medium text-neutral-400">Rp</span>
-              <span class="text-3xl font-bold tracking-tight tabular-nums sm:text-4xl">1.200.000</span>
+      <section>
+        <div>
+          <div>
+            <p>Terpakai sejauh ini</p>
+            <p>
+              <span>Rp</span>
+              <span>1.200.000</span>
             </p>
           </div>
-          <div class="shrink-0 text-right">
-            <p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Anggaran</p>
-            <p class="mt-1 text-sm font-medium tabular-nums text-neutral-500 sm:text-base">2.000.000</p>
+          <div>
+            <p>Anggaran</p>
+            <p>2.000.000</p>
           </div>
         </div>
 
         <!-- lintasan dan isian — isiannya utility pecahan, tidak lebih -->
-        <div class="mt-4 h-2 w-full overflow-hidden rounded-full bg-neutral-200">
-          <div class="h-full w-3/5 rounded-full bg-indigo-600"></div>
+        <div>
+          <div></div>
         </div>
-        <div class="mt-2 flex items-center justify-between gap-3 text-xs">
-          <span class="font-medium text-neutral-600">60% terpakai</span>
-          <span class="text-neutral-500">Sisa Rp 800.000 · 19 hari</span>
+        <div>
+          <span>60% terpakai</span>
+          <span>Sisa Rp 800.000 · 19 hari</span>
         </div>
       </section>
     </header>
@@ -79,41 +77,34 @@
     <!-- ================= FORMULIR TAMBAH =================
          Ponsel: tiga baris bertumpuk. sm: satu baris, dan deskripsi mendapat
          `flex-1` yang tidak dilepas tiga lainnya. -->
-    <form
-      class="mt-6 rounded-2xl border border-neutral-200 bg-white p-3 shadow-sm transition focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/10 sm:p-4">
-      <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+    <form>
+      <div>
 
-        <div class="flex min-w-0 flex-1 items-center gap-2">
-          <span class="pl-1 text-lg text-neutral-400">+</span>
-          <label for="desc" class="sr-only">Untuk apa pengeluaranmu</label>
-          <input id="desc" type="text" placeholder="Untuk apa pengeluaranmu?"
-            class="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-neutral-400 sm:text-base" />
+        <div>
+          <span>+</span>
+          <label for="desc">Untuk apa pengeluaranmu</label>
+          <input id="desc" type="text" placeholder="Untuk apa pengeluaranmu?" />
         </div>
 
-        <div class="flex items-center gap-2">
-          <div class="relative min-w-0 flex-1 sm:flex-none">
-            <label for="cat" class="sr-only">Kategori</label>
-            <select id="cat"
-              class="w-full appearance-none rounded-xl border border-neutral-200 bg-white py-2 pl-3 pr-8 text-sm font-medium text-neutral-700 outline-none transition focus:border-indigo-500 sm:w-32">
+        <div>
+          <div>
+            <label for="cat">Kategori</label>
+            <select id="cat">
               <option>Makan</option>
               <option>Transport</option>
               <option>Tagihan</option>
               <option>Hiburan</option>
             </select>
-            <span
-              class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-neutral-400">▾</span>
+            <span>▾</span>
           </div>
 
-          <div class="relative min-w-0 flex-1 sm:flex-none">
-            <label for="amount" class="sr-only">Jumlah</label>
-            <span
-              class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-neutral-400">Rp</span>
-            <input id="amount" inputmode="numeric" placeholder="0"
-              class="w-full rounded-xl border border-neutral-200 bg-white py-2 pl-8 pr-2 text-right text-sm tabular-nums outline-none transition placeholder:text-neutral-400 focus:border-indigo-500 sm:w-28" />
+          <div>
+            <label for="amount">Jumlah</label>
+            <span>Rp</span>
+            <input id="amount" inputmode="numeric" placeholder="0" />
           </div>
 
-          <button type="button"
-            class="shrink-0 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500">Tambah</button>
+          <button type="button">Tambah</button>
         </div>
       </div>
     </form>
@@ -123,24 +114,17 @@
          border-nya dan jadi gelap — status terpilih termurah yang mungkin.
          Ini tautan, jadi hanya *terlihat* seperti filter. Kalau disambungkan,
          mereka jadi perkabelan radio + :has(), yaitu proyek berikutnya. -->
-    <nav class="mt-5 flex gap-1.5 overflow-x-auto px-1 pb-1 -mx-1">
-      <a href="#" aria-current="page"
-        class="shrink-0 rounded-full bg-neutral-900 px-3.5 py-1.5 text-sm font-medium text-white">Semua <span
-          class="ml-1 text-xs text-neutral-400">9</span></a>
-      <a href="#"
-        class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50">Makan
-        <span class="ml-1 text-xs text-neutral-400">3</span></a>
-      <a href="#"
-        class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50">Transport
-        <span class="ml-1 text-xs text-neutral-400">2</span></a>
-      <a href="#"
-        class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50">Tagihan
-        <span class="ml-1 text-xs text-neutral-400">2</span></a>
-      <a href="#"
-        class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50">Hiburan
-        <span class="ml-1 text-xs text-neutral-400">2</span></a>
-      <button
-        class="ml-auto hidden shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-neutral-500 transition hover:bg-white hover:text-neutral-900 sm:flex">
+    <nav>
+      <a href="#" aria-current="page">Semua <span>9</span></a>
+      <a href="#">Makan
+        <span>3</span></a>
+      <a href="#">Transport
+        <span>2</span></a>
+      <a href="#">Tagihan
+        <span>2</span></a>
+      <a href="#">Hiburan
+        <span>2</span></a>
+      <button>
         <span>⇅</span> Urutkan
       </button>
     </nav>
@@ -149,202 +133,181 @@
          Satu kartu, tiga kelompok tanggal. Tidak ada yang berubah antara ponsel dan
          desktop kecuali: header kolom muncul, chip kategori keluar
          dari kolom deskripsi ke kolomnya sendiri, dan nominalnya melebar. -->
-    <section class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
+    <section>
 
       <!-- header kolom: tabelnya hanya ada mulai sm -->
-      <div
-        class="hidden items-center gap-3 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-neutral-500 sm:flex">
-        <span class="size-9 shrink-0"></span>
-        <span class="min-w-0 flex-1">Deskripsi</span>
-        <span class="w-24 shrink-0">Kategori</span>
-        <span class="w-28 shrink-0 text-right">Jumlah</span>
-        <span class="size-7 shrink-0"></span>
+      <div>
+        <span></span>
+        <span>Deskripsi</span>
+        <span>Kategori</span>
+        <span>Jumlah</span>
+        <span></span>
       </div>
 
       <!-- ---------- KELOMPOK: hari ini ---------- -->
-      <div class="border-y border-neutral-100 bg-stone-50">
-        <div class="flex items-center justify-between gap-3 px-3 py-2 pr-11 sm:px-4 sm:pr-14">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Hari ini · 12 Mar</h2>
-          <span class="shrink-0 text-xs font-medium tabular-nums text-neutral-400">Rp 680.000</span>
+      <div>
+        <div>
+          <h2>Hari ini · 12 Mar</h2>
+          <span>Rp 680.000</span>
         </div>
       </div>
-      <ul class="divide-y divide-neutral-100">
+      <ul>
 
-        <li class="group flex items-center gap-2 px-3 py-3 transition hover:bg-stone-50 sm:gap-3 sm:px-4">
-          <span
-            class="grid size-8 shrink-0 place-items-center rounded-xl bg-amber-50 text-sm text-amber-700 ring-1 ring-amber-100 sm:size-9 sm:text-base">☕</span>
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium leading-snug text-neutral-900">Kopi susu, Dago</p>
-            <p class="mt-0.5 truncate text-xs text-neutral-500 sm:hidden">Makan · tunai</p>
+        <li>
+          <span>☕</span>
+          <div>
+            <p>Kopi susu, Dago</p>
+            <p>Makan · tunai</p>
           </div>
-          <span class="hidden w-24 shrink-0 sm:block">
-            <span class="inline-block rounded bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-700">Makan</span>
+          <span>
+            <span>Makan</span>
           </span>
-          <span class="w-16 shrink-0 text-right text-sm tabular-nums sm:w-28">
-            <span class="text-neutral-400">−</span><span class="font-semibold text-neutral-900">45.000</span>
+          <span>
+            <span>−</span><span>45.000</span>
           </span>
-          <button type="button" aria-label="Hapus Kopi susu, Dago"
-            class="grid size-6 shrink-0 place-items-center rounded-lg text-xs text-neutral-300 sm:size-7 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-4 focus-visible:ring-red-500/20 focus-visible:outline-none">✕</button>
+          <button type="button" aria-label="Hapus Kopi susu, Dago">✕</button>
         </li>
 
-        <li class="group flex items-center gap-2 px-3 py-3 transition hover:bg-stone-50 sm:gap-3 sm:px-4">
-          <span
-            class="grid size-8 shrink-0 place-items-center rounded-xl bg-sky-50 text-sm text-sky-700 ring-1 ring-sky-100 sm:size-9 sm:text-base">⇄</span>
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium leading-snug text-neutral-900">Shell, Pasteur — tangki penuh</p>
-            <p class="mt-0.5 truncate text-xs text-neutral-500 sm:hidden">Transport · debit</p>
+        <li>
+          <span>⇄</span>
+          <div>
+            <p>Shell, Pasteur — tangki penuh</p>
+            <p>Transport · debit</p>
           </div>
-          <span class="hidden w-24 shrink-0 sm:block">
-            <span class="inline-block rounded bg-sky-50 px-1.5 py-0.5 text-xs font-medium text-sky-700">Transport</span>
+          <span>
+            <span>Transport</span>
           </span>
-          <span class="w-16 shrink-0 text-right text-sm tabular-nums sm:w-28">
-            <span class="text-neutral-400">−</span><span class="font-semibold text-neutral-900">350.000</span>
+          <span>
+            <span>−</span><span>350.000</span>
           </span>
-          <button type="button" aria-label="Hapus Shell, Pasteur"
-            class="grid size-6 shrink-0 place-items-center rounded-lg text-xs text-neutral-300 sm:size-7 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-4 focus-visible:ring-red-500/20 focus-visible:outline-none">✕</button>
+          <button type="button" aria-label="Hapus Shell, Pasteur">✕</button>
         </li>
 
-        <li class="group flex items-center gap-2 px-3 py-3 transition hover:bg-stone-50 sm:gap-3 sm:px-4">
-          <span
-            class="grid size-8 shrink-0 place-items-center rounded-xl bg-amber-50 text-sm text-amber-700 ring-1 ring-amber-100 sm:size-9 sm:text-base">☕</span>
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium leading-snug text-neutral-900">Superindo</p>
-            <p class="mt-0.5 truncate text-xs text-neutral-500 sm:hidden">Makan · QRIS</p>
+        <li>
+          <span>☕</span>
+          <div>
+            <p>Superindo</p>
+            <p>Makan · QRIS</p>
           </div>
-          <span class="hidden w-24 shrink-0 sm:block">
-            <span class="inline-block rounded bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-700">Makan</span>
+          <span>
+            <span>Makan</span>
           </span>
-          <span class="w-16 shrink-0 text-right text-sm tabular-nums sm:w-28">
-            <span class="text-neutral-400">−</span><span class="font-semibold text-neutral-900">285.000</span>
+          <span>
+            <span>−</span><span>285.000</span>
           </span>
-          <button type="button" aria-label="Hapus Superindo"
-            class="grid size-6 shrink-0 place-items-center rounded-lg text-xs text-neutral-300 sm:size-7 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-4 focus-visible:ring-red-500/20 focus-visible:outline-none">✕</button>
+          <button type="button" aria-label="Hapus Superindo">✕</button>
         </li>
 
       </ul>
 
       <!-- ---------- KELOMPOK: kemarin ---------- -->
-      <div class="border-y border-neutral-100 bg-stone-50">
-        <div class="flex items-center justify-between gap-3 px-3 py-2 pr-11 sm:px-4 sm:pr-14">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Kemarin · 11 Mar</h2>
-          <span class="shrink-0 text-xs font-medium tabular-nums text-neutral-400">Rp 60.000</span>
+      <div>
+        <div>
+          <h2>Kemarin · 11 Mar</h2>
+          <span>Rp 60.000</span>
         </div>
       </div>
-      <ul class="divide-y divide-neutral-100">
+      <ul>
 
-        <li class="group flex items-center gap-2 px-3 py-3 transition hover:bg-stone-50 sm:gap-3 sm:px-4">
-          <span
-            class="grid size-8 shrink-0 place-items-center rounded-xl bg-sky-50 text-sm text-sky-700 ring-1 ring-sky-100 sm:size-9 sm:text-base">⇄</span>
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium leading-snug text-neutral-900">Gojek ke kampus</p>
-            <p class="mt-0.5 truncate text-xs text-neutral-500 sm:hidden">Transport · tunai</p>
+        <li>
+          <span>⇄</span>
+          <div>
+            <p>Gojek ke kampus</p>
+            <p>Transport · tunai</p>
           </div>
-          <span class="hidden w-24 shrink-0 sm:block">
-            <span class="inline-block rounded bg-sky-50 px-1.5 py-0.5 text-xs font-medium text-sky-700">Transport</span>
+          <span>
+            <span>Transport</span>
           </span>
-          <span class="w-16 shrink-0 text-right text-sm tabular-nums sm:w-28">
-            <span class="text-neutral-400">−</span><span class="font-semibold text-neutral-900">32.000</span>
+          <span>
+            <span>−</span><span>32.000</span>
           </span>
-          <button type="button" aria-label="Hapus Gojek ke kampus"
-            class="grid size-6 shrink-0 place-items-center rounded-lg text-xs text-neutral-300 sm:size-7 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-4 focus-visible:ring-red-500/20 focus-visible:outline-none">✕</button>
+          <button type="button" aria-label="Hapus Gojek ke kampus">✕</button>
         </li>
 
-        <li class="group flex items-center gap-2 px-3 py-3 transition hover:bg-stone-50 sm:gap-3 sm:px-4">
-          <span
-            class="grid size-8 shrink-0 place-items-center rounded-xl bg-amber-50 text-sm text-amber-700 ring-1 ring-amber-100 sm:size-9 sm:text-base">☕</span>
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium leading-snug text-neutral-900">Warteg — makan siang</p>
-            <p class="mt-0.5 truncate text-xs text-neutral-500 sm:hidden">Makan · tunai</p>
+        <li>
+          <span>☕</span>
+          <div>
+            <p>Warteg — makan siang</p>
+            <p>Makan · tunai</p>
           </div>
-          <span class="hidden w-24 shrink-0 sm:block">
-            <span class="inline-block rounded bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-700">Makan</span>
+          <span>
+            <span>Makan</span>
           </span>
-          <span class="w-16 shrink-0 text-right text-sm tabular-nums sm:w-28">
-            <span class="text-neutral-400">−</span><span class="font-semibold text-neutral-900">28.000</span>
+          <span>
+            <span>−</span><span>28.000</span>
           </span>
-          <button type="button" aria-label="Hapus makan siang"
-            class="grid size-6 shrink-0 place-items-center rounded-lg text-xs text-neutral-300 sm:size-7 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-4 focus-visible:ring-red-500/20 focus-visible:outline-none">✕</button>
+          <button type="button" aria-label="Hapus makan siang">✕</button>
         </li>
 
       </ul>
 
       <!-- ---------- KELOMPOK: Minggu lalu ---------- -->
-      <div class="border-y border-neutral-100 bg-stone-50">
-        <div class="flex items-center justify-between gap-3 px-3 py-2 pr-11 sm:px-4 sm:pr-14">
-          <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Minggu · 9 Mar</h2>
-          <span class="shrink-0 text-xs font-medium tabular-nums text-neutral-400">Rp 460.000</span>
+      <div>
+        <div>
+          <h2>Minggu · 9 Mar</h2>
+          <span>Rp 460.000</span>
         </div>
       </div>
-      <ul class="divide-y divide-neutral-100">
+      <ul>
 
-        <li class="group flex items-center gap-2 px-3 py-3 transition hover:bg-stone-50 sm:gap-3 sm:px-4">
-          <span
-            class="grid size-8 shrink-0 place-items-center rounded-xl bg-violet-50 text-sm text-violet-700 ring-1 ring-violet-100 sm:size-9 sm:text-base">⚡</span>
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium leading-snug text-neutral-900">Token PLN</p>
-            <p class="mt-0.5 truncate text-xs text-neutral-500 sm:hidden">Tagihan · QRIS</p>
+        <li>
+          <span>⚡</span>
+          <div>
+            <p>Token PLN</p>
+            <p>Tagihan · QRIS</p>
           </div>
-          <span class="hidden w-24 shrink-0 sm:block">
-            <span
-              class="inline-block rounded bg-violet-50 px-1.5 py-0.5 text-xs font-medium text-violet-700">Tagihan</span>
+          <span>
+            <span>Tagihan</span>
           </span>
-          <span class="w-16 shrink-0 text-right text-sm tabular-nums sm:w-28">
-            <span class="text-neutral-400">−</span><span class="font-semibold text-neutral-900">200.000</span>
+          <span>
+            <span>−</span><span>200.000</span>
           </span>
-          <button type="button" aria-label="Hapus token PLN"
-            class="grid size-6 shrink-0 place-items-center rounded-lg text-xs text-neutral-300 sm:size-7 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-4 focus-visible:ring-red-500/20 focus-visible:outline-none">✕</button>
+          <button type="button" aria-label="Hapus token PLN">✕</button>
         </li>
 
-        <li class="group flex items-center gap-2 px-3 py-3 transition hover:bg-stone-50 sm:gap-3 sm:px-4">
-          <span
-            class="grid size-8 shrink-0 place-items-center rounded-xl bg-violet-50 text-sm text-violet-700 ring-1 ring-violet-100 sm:size-9 sm:text-base">⚡</span>
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium leading-snug text-neutral-900">Telkomsel 25 GB</p>
-            <p class="mt-0.5 truncate text-xs text-neutral-500 sm:hidden">Tagihan · e-wallet</p>
+        <li>
+          <span>⚡</span>
+          <div>
+            <p>Telkomsel 25 GB</p>
+            <p>Tagihan · e-wallet</p>
           </div>
-          <span class="hidden w-24 shrink-0 sm:block">
-            <span
-              class="inline-block rounded bg-violet-50 px-1.5 py-0.5 text-xs font-medium text-violet-700">Tagihan</span>
+          <span>
+            <span>Tagihan</span>
           </span>
-          <span class="w-16 shrink-0 text-right text-sm tabular-nums sm:w-28">
-            <span class="text-neutral-400">−</span><span class="font-semibold text-neutral-900">100.000</span>
+          <span>
+            <span>−</span><span>100.000</span>
           </span>
-          <button type="button" aria-label="Hapus Telkomsel"
-            class="grid size-6 shrink-0 place-items-center rounded-lg text-xs text-neutral-300 sm:size-7 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-4 focus-visible:ring-red-500/20 focus-visible:outline-none">✕</button>
+          <button type="button" aria-label="Hapus Telkomsel">✕</button>
         </li>
 
-        <li class="group flex items-center gap-2 px-3 py-3 transition hover:bg-stone-50 sm:gap-3 sm:px-4">
-          <span
-            class="grid size-8 shrink-0 place-items-center rounded-xl bg-pink-50 text-sm text-pink-700 ring-1 ring-pink-100 sm:size-9 sm:text-base">▶</span>
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium leading-snug text-neutral-900">Tiket bioskop</p>
-            <p class="mt-0.5 truncate text-xs text-neutral-500 sm:hidden">Hiburan · debit</p>
+        <li>
+          <span>▶</span>
+          <div>
+            <p>Tiket bioskop</p>
+            <p>Hiburan · debit</p>
           </div>
-          <span class="hidden w-24 shrink-0 sm:block">
-            <span class="inline-block rounded bg-pink-50 px-1.5 py-0.5 text-xs font-medium text-pink-700">Hiburan</span>
+          <span>
+            <span>Hiburan</span>
           </span>
-          <span class="w-16 shrink-0 text-right text-sm tabular-nums sm:w-28">
-            <span class="text-neutral-400">−</span><span class="font-semibold text-neutral-900">60.000</span>
+          <span>
+            <span>−</span><span>60.000</span>
           </span>
-          <button type="button" aria-label="Hapus tiket bioskop"
-            class="grid size-6 shrink-0 place-items-center rounded-lg text-xs text-neutral-300 sm:size-7 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-4 focus-visible:ring-red-500/20 focus-visible:outline-none">✕</button>
+          <button type="button" aria-label="Hapus tiket bioskop">✕</button>
         </li>
 
-        <li class="group flex items-center gap-2 px-3 py-3 transition hover:bg-stone-50 sm:gap-3 sm:px-4">
-          <span
-            class="grid size-8 shrink-0 place-items-center rounded-xl bg-pink-50 text-sm text-pink-700 ring-1 ring-pink-100 sm:size-9 sm:text-base">▶</span>
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium leading-snug text-neutral-900">Hoodie, Uniqlo</p>
-            <p class="mt-0.5 truncate text-xs text-neutral-500 sm:hidden">Hiburan · debit</p>
+        <li>
+          <span>▶</span>
+          <div>
+            <p>Hoodie, Uniqlo</p>
+            <p>Hiburan · debit</p>
           </div>
-          <span class="hidden w-24 shrink-0 sm:block">
-            <span class="inline-block rounded bg-pink-50 px-1.5 py-0.5 text-xs font-medium text-pink-700">Hiburan</span>
+          <span>
+            <span>Hiburan</span>
           </span>
-          <span class="w-16 shrink-0 text-right text-sm tabular-nums sm:w-28">
-            <span class="text-neutral-400">−</span><span class="font-semibold text-neutral-900">100.000</span>
+          <span>
+            <span>−</span><span>100.000</span>
           </span>
-          <button type="button" aria-label="Hapus hoodie"
-            class="grid size-6 shrink-0 place-items-center rounded-lg text-xs text-neutral-300 sm:size-7 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-4 focus-visible:ring-red-500/20 focus-visible:outline-none">✕</button>
+          <button type="button" aria-label="Hapus hoodie">✕</button>
         </li>
 
       </ul>
@@ -355,54 +318,46 @@
          Satu-satunya hal di halaman ini yang benar-benar merespons klik.
          `peer-checked` mewarnai kotaknya (saudara), `group-has-checked/task`
          menjangkau judulnya walaupun bersarang (turunan). -->
-    <section class="mt-6 rounded-2xl border border-dashed border-neutral-300 bg-white p-4 sm:p-5">
-      <p class="text-xs font-semibold uppercase tracking-widest text-neutral-400">Contoh · tagihan terbagi</p>
-      <h2 class="mt-1 text-base font-semibold">Centang baris untuk menandai sudah dibayar</h2>
-      <p class="mt-1 text-sm leading-relaxed text-neutral-500">
-        Tanpa JavaScript. Checkbox sungguhan, kotak <code
-          class="whitespace-nowrap rounded bg-stone-100 px-1 text-xs">peer-checked</code> dan
-        judul <code class="whitespace-nowrap rounded bg-stone-100 px-1 text-xs">group-has-checked</code>.
+    <section>
+      <p>Contoh · tagihan terbagi</p>
+      <h2>Centang baris untuk menandai sudah dibayar</h2>
+      <p>
+        Tanpa JavaScript. Checkbox sungguhan, kotak <code>peer-checked</code> dan
+        judul <code>group-has-checked</code>.
       </p>
 
-      <ul class="mt-3 divide-y divide-neutral-100">
+      <ul>
         <li>
-          <label class="group/task flex cursor-pointer items-center gap-3 py-3">
-            <input type="checkbox" class="peer sr-only" />
-            <span
-              class="grid size-5 shrink-0 place-items-center rounded-md border-2 border-neutral-300 text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/30">✓</span>
-            <div class="min-w-0 flex-1">
-              <p
-                class="truncate text-sm font-medium text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through">
+          <label>
+            <input type="checkbox" />
+            <span>✓</span>
+            <div>
+              <p>
                 Bioskop, dibagi 2</p>
-              <p class="mt-0.5 text-xs text-neutral-500">Dimas ganti hari Jumat</p>
+              <p>Dimas ganti hari Jumat</p>
             </div>
-            <span
-              class="shrink-0 text-sm font-semibold tabular-nums text-neutral-900 transition group-has-checked/task:text-neutral-400">−30.000</span>
+            <span>−30.000</span>
           </label>
         </li>
         <li>
-          <label class="group/task flex cursor-pointer items-center gap-3 py-3">
-            <input type="checkbox" class="peer sr-only" checked />
-            <span
-              class="grid size-5 shrink-0 place-items-center rounded-md border-2 border-neutral-300 text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/30">✓</span>
-            <div class="min-w-0 flex-1">
-              <p
-                class="truncate text-sm font-medium text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through">
+          <label>
+            <input type="checkbox" checked />
+            <span>✓</span>
+            <div>
+              <p>
                 Belanja, dibayar kantor</p>
-              <p class="mt-0.5 text-xs text-neutral-500">Diganti 10 Mar</p>
+              <p>Diganti 10 Mar</p>
             </div>
-            <span
-              class="shrink-0 text-sm font-semibold tabular-nums text-neutral-900 transition group-has-checked/task:text-neutral-400">−285.000</span>
+            <span>−285.000</span>
           </label>
         </li>
       </ul>
     </section>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="flex items-center justify-between gap-4 py-6 text-sm">
-      <p class="text-neutral-500"><span class="font-semibold text-neutral-900">9</span> catatan · <span
-          class="font-semibold text-neutral-900">Rp 1.200.000</span> keluar</p>
-      <button type="button" class="font-medium text-neutral-400 transition hover:text-red-600">Hapus semua</button>
+    <footer>
+      <p><span>9</span> catatan · <span>Rp 1.200.000</span> keluar</p>
+      <button type="button">Hapus semua</button>
     </footer>
 
   </div>

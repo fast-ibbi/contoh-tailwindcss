@@ -16,10 +16,10 @@
             · min-w-0 + truncate pada judul tugas
 
   Trik checkbox-nya, lengkap:
-      <label class="group/task">
-        <input type="checkbox" class="peer sr-only" />
-        <span class="... peer-checked:bg-emerald-500 peer-checked:text-white">✓</span>
-        <div><p class="group-has-checked/task:line-through">…</p></div>
+      <label>
+        <input type="checkbox" />
+        <span>✓</span>
+        <div><p>…</p></div>
       </label>
 
   Dua varian, dua tugas — inilah satu-satunya hal halus di berkas ini:
@@ -30,208 +30,181 @@
   Tukar keduanya dan barisnya jadi setengah tertata — bug lima menit yang layak ditemui sekali.
 -->
 
-<body class="min-h-dvh bg-stone-100 text-neutral-900 antialiased sm:py-10">
+<body>
 
-  <div class="mx-auto w-full max-w-xl px-4 sm:px-6">
+  <div>
 
     <!-- ================= HEADER ================= -->
-    <header class="pt-8 sm:pt-0">
-      <div class="flex items-start justify-between gap-4">
-        <div class="min-w-0">
-          <p class="text-sm font-medium text-emerald-700">Rabu, 12 Maret</p>
-          <h1 class="mt-1 text-2xl font-bold tracking-tight text-balance sm:text-3xl">Selamat pagi, Rani</h1>
-          <p class="mt-1 text-sm text-neutral-500">3 dari 8 selesai. Jaga rentetannya.</p>
+    <header>
+      <div>
+        <div>
+          <p>Rabu, 12 Maret</p>
+          <h1>Selamat pagi, Rani</h1>
+          <p>3 dari 8 selesai. Jaga rentetannya.</p>
         </div>
-        <span
-          class="grid size-11 shrink-0 place-items-center rounded-full bg-emerald-600 text-base font-bold text-white">R</span>
+        <span>R</span>
       </div>
 
       <!-- progres: lintasan dengan isian selebar tetap -->
-      <div class="mt-5 h-2 w-full overflow-hidden rounded-full bg-neutral-200">
-        <div class="h-full w-1/3 rounded-full bg-emerald-600"></div>
+      <div>
+        <div></div>
       </div>
     </header>
 
     <!-- ================= FORMULIR TAMBAH =================
          `flex` + `min-w-0` pada pembungkus agar input bisa menyusut.
          focus-within mewarnai seluruh kolom, bukan hanya garis kursor. -->
-    <form
-      class="mt-6 flex items-center gap-2 rounded-2xl border border-neutral-200 bg-white p-2 shadow-sm transition focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-500/10">
-      <span class="pl-2 pr-1 text-lg text-neutral-400">+</span>
-      <input type="text" placeholder="Apa yang perlu dikerjakan hari ini?"
-        class="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-neutral-400 sm:text-base" />
-      <button type="button"
-        class="shrink-0 rounded-xl bg-neutral-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700">Tambah</button>
+    <form>
+      <span>+</span>
+      <input type="text" placeholder="Apa yang perlu dikerjakan hari ini?" />
+      <button type="button">Tambah</button>
     </form>
 
     <!-- ================= FILTER =================
          Di ponsel ini rail dengan snap; mulai sm cukup satu baris.
          Pil aktif memakai bg-neutral-900 text-white, tanpa border. -->
-    <nav class="mt-6 flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
-      <a href="#" class="shrink-0 rounded-full bg-neutral-900 px-3.5 py-1.5 text-sm font-medium text-white">Semua <span
-          class="ml-1 text-xs text-neutral-400">8</span></a>
-      <a href="#"
-        class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50">Hari
-        ini <span class="ml-1 text-xs text-neutral-400">3</span></a>
-      <a href="#"
-        class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50">Mendatang</a>
-      <a href="#"
-        class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50">Selesai</a>
-      <a href="#"
-        class="ml-auto hidden shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-neutral-500 transition hover:bg-white sm:flex">
+    <nav>
+      <a href="#">Semua <span>8</span></a>
+      <a href="#">Hari
+        ini <span>3</span></a>
+      <a href="#">Mendatang</a>
+      <a href="#">Selesai</a>
+      <a href="#">
         <span>⧉</span> Urutkan
       </a>
     </nav>
 
     <!-- ================= DAFTAR TUGAS ================= -->
-    <section class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
+    <section>
 
       <!-- label bagian + pelipat -->
-      <div class="flex items-center justify-between border-b border-neutral-100 px-4 py-2.5">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Hari ini</h2>
-        <button class="text-xs font-medium text-neutral-400 transition hover:text-neutral-700">Sembunyikan</button>
+      <div>
+        <h2>Hari ini</h2>
+        <button>Sembunyikan</button>
       </div>
 
-      <ul class="divide-y divide-neutral-100">
+      <ul>
 
         <!-- TUGAS: belum selesai, prioritas tinggi -->
         <li>
-          <label class="group/task flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-stone-50">
-            <input type="checkbox" class="peer sr-only" />
+          <label>
+            <input type="checkbox" />
             <!-- kotak tiruan: digambar dengan border, terisi saat dipilih -->
-            <span
-              class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-neutral-300 text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/30">✓</span>
+            <span>✓</span>
 
-            <div class="min-w-0 flex-1">
-              <p
-                class="text-sm font-medium leading-snug text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through">
+            <div>
+              <p>
                 Kirim faktur revisi ke Kopi Kita
               </p>
-              <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
-                <span class="rounded bg-red-50 px-1.5 py-0.5 text-xs font-medium text-red-700">Tinggi</span>
-                <span class="rounded bg-sky-50 px-1.5 py-0.5 text-xs font-medium text-sky-700">Keuangan</span>
-                <span class="text-xs text-neutral-400">· 17.00</span>
+              <div>
+                <span>Tinggi</span>
+                <span>Keuangan</span>
+                <span>· 17.00</span>
               </div>
             </div>
 
-            <span
-              class="mt-0.5 shrink-0 text-base text-neutral-300 transition group-hover/task:text-neutral-500">⋯</span>
+            <span>⋯</span>
           </label>
         </li>
 
         <!-- TASK: normal -->
         <li>
-          <label class="group/task flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-stone-50">
-            <input type="checkbox" class="peer sr-only" />
-            <span
-              class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-neutral-300 text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/30">✓</span>
+          <label>
+            <input type="checkbox" />
+            <span>✓</span>
 
-            <div class="min-w-0 flex-1">
-              <p
-                class="text-sm font-medium leading-snug text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through">
+            <div>
+              <p>
                 Periksa naskah landing page sebelum rapat tim
               </p>
-              <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
-                <span class="rounded bg-violet-50 px-1.5 py-0.5 text-xs font-medium text-violet-700">Pemasaran</span>
-                <span class="text-xs text-neutral-400">· 13.30</span>
+              <div>
+                <span>Pemasaran</span>
+                <span>· 13.30</span>
               </div>
             </div>
 
-            <span
-              class="mt-0.5 shrink-0 text-base text-neutral-300 transition group-hover/task:text-neutral-500">⋯</span>
+            <span>⋯</span>
           </label>
         </li>
 
         <!-- TUGAS: sudah selesai — perhatikan atribut checked -->
         <li>
-          <label class="group/task flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-stone-50">
-            <input type="checkbox" class="peer sr-only" checked />
-            <span
-              class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-neutral-300 text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/30">✓</span>
+          <label>
+            <input type="checkbox" checked />
+            <span>✓</span>
 
-            <div class="min-w-0 flex-1">
-              <p
-                class="text-sm font-medium leading-snug text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through">
+            <div>
+              <p>
                 Catatan rapat harian ke Notion
               </p>
-              <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
-                <span class="rounded bg-neutral-100 px-1.5 py-0.5 text-xs font-medium text-neutral-600">Tim</span>
-                <span class="text-xs text-neutral-400">· 09.15</span>
+              <div>
+                <span>Tim</span>
+                <span>· 09.15</span>
               </div>
             </div>
 
-            <span
-              class="mt-0.5 shrink-0 text-base text-neutral-300 transition group-hover/task:text-neutral-500">⋯</span>
+            <span>⋯</span>
           </label>
         </li>
 
         <!-- TUGAS: judul panjang, membuktikan min-w-0 + line-clamp -->
         <li>
-          <label class="group/task flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-stone-50">
-            <input type="checkbox" class="peer sr-only" />
-            <span
-              class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-neutral-300 text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/30">✓</span>
+          <label>
+            <input type="checkbox" />
+            <span>✓</span>
 
-            <div class="min-w-0 flex-1">
-              <p
-                class="line-clamp-2 text-sm font-medium leading-snug text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through">
+            <div>
+              <p>
                 Susun dek angka kuartalan dan kirim draf pertamanya ke tim keuangan untuk dikomentari sebelum Jumat
               </p>
-              <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
-                <span class="rounded bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-700">Nanti</span>
-                <span class="text-xs text-neutral-400">· Jum</span>
+              <div>
+                <span>Nanti</span>
+                <span>· Jum</span>
               </div>
             </div>
 
-            <span
-              class="mt-0.5 shrink-0 text-base text-neutral-300 transition group-hover/task:text-neutral-500">⋯</span>
+            <span>⋯</span>
           </label>
         </li>
 
       </ul>
 
       <!-- baris tambah langsung: satu item daftar yang berupa tombol -->
-      <button
-        class="flex w-full items-center gap-3 border-t border-neutral-100 px-4 py-3.5 text-left text-sm font-medium text-neutral-400 transition hover:bg-stone-50 hover:text-neutral-700">
-        <span
-          class="grid size-5 shrink-0 place-items-center rounded-md border-2 border-dashed border-neutral-300 text-xs">+</span>
+      <button>
+        <span>+</span>
         Tambah tugas
       </button>
     </section>
 
     <!-- ================= BAGIAN TERLAMBAT =================
          Memperlihatkan aksen berbeda per bagian, bukan per item. -->
-    <section class="mt-5">
-      <div class="mb-2 flex items-center justify-between px-1">
-        <h2 class="text-xs font-semibold uppercase tracking-wider text-red-600">Terlambat · 2</h2>
-        <button class="text-xs font-medium text-neutral-400 transition hover:text-neutral-700">Jadwalkan ulang
+    <section>
+      <div>
+        <h2>Terlambat · 2</h2>
+        <button>Jadwalkan ulang
           semua</button>
       </div>
 
-      <ul class="overflow-hidden rounded-2xl border border-red-200 bg-red-50">
+      <ul>
         <li>
-          <label class="group/task flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-red-100">
-            <input type="checkbox" class="peer sr-only" />
-            <span
-              class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-red-300 bg-white text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white">✓</span>
-            <div class="min-w-0 flex-1">
-              <p
-                class="text-sm font-medium text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through">
+          <label>
+            <input type="checkbox" />
+            <span>✓</span>
+            <div>
+              <p>
                 Perpanjang domain sebelum kedaluwarsa</p>
-              <p class="mt-1 text-xs text-red-700">Terlambat 2 hari</p>
+              <p>Terlambat 2 hari</p>
             </div>
           </label>
         </li>
-        <li class="border-t border-red-200">
-          <label class="group/task flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-red-100">
-            <input type="checkbox" class="peer sr-only" />
-            <span
-              class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-red-300 bg-white text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white">✓</span>
-            <div class="min-w-0 flex-1">
-              <p
-                class="text-sm font-medium text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through">
+        <li>
+          <label>
+            <input type="checkbox" />
+            <span>✓</span>
+            <div>
+              <p>
                 Balas utas masukan desain</p>
-              <p class="mt-1 text-xs text-red-700">Terlambat 1 hari</p>
+              <p>Terlambat 1 hari</p>
             </div>
           </label>
         </li>
@@ -242,25 +215,23 @@
          Sebuah contoh, bukan bagian dari daftar di atas: inilah yang ditampilkan
          saat filter tidak menemukan apa pun. `py-12` memberinya udara, dan cincin
          di sekitar lingkaran memberinya bobot tanpa bayangan. -->
-    <section class="mt-8 rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-12 text-center">
-      <p class="mb-6 text-xs font-semibold uppercase tracking-widest text-neutral-400">Tampilan kosong — saat filter
+    <section>
+      <p>Tampilan kosong — saat filter
         tidak menemukan apa pun</p>
-      <div
-        class="mx-auto grid size-14 place-items-center rounded-full bg-emerald-50 text-2xl text-emerald-600 ring-8 ring-emerald-50/60">
+      <div>
         ✓</div>
-      <h3 class="mt-4 text-base font-semibold">Tidak ada sisa untuk hari ini</h3>
-      <p class="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-neutral-500">
+      <h3>Tidak ada sisa untuk hari ini</h3>
+      <p>
         Semua tugas sudah dicentang. Nikmati saja — yang baru akan datang tak lama lagi.
       </p>
-      <button
-        class="mt-5 rounded-xl bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-neutral-700">Rencanakan
+      <button>Rencanakan
         besok</button>
     </section>
 
     <!-- ================= FOOTER ================= -->
-    <footer class="flex items-center justify-between gap-4 py-6 text-sm">
-      <p class="text-neutral-500"><span class="font-semibold text-neutral-900">5</span> tersisa</p>
-      <button class="font-medium text-neutral-400 transition hover:text-red-600">Hapus yang selesai</button>
+    <footer>
+      <p><span>5</span> tersisa</p>
+      <button>Hapus yang selesai</button>
     </footer>
 
   </div>
