@@ -1,37 +1,12 @@
 <!doctype html>
 <html lang="id">
-
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>11 · Aplikasi Daftar Tugas</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<!--
-  PROYEK 11 — APLIKASI DAFTAR TUGAS
-  Konsep: checkbox sungguhan, ditata dengan peer-checked: — tanpa JavaScript
-            · status formulir dengan focus: / placeholder:
-            · bilah progres dari utility lebar
-            · tampilan kosong yang hanya muncul di satu bagian
-            · min-w-0 + truncate pada judul tugas
-
-  Trik checkbox-nya, lengkap:
-      <label>
-        <input type="checkbox" />
-        <span>✓</span>
-        <div><p>…</p></div>
-      </label>
-
-  Dua varian, dua tugas — inilah satu-satunya hal halus di berkas ini:
-    peer-checked:        menjangkau SAUDARA setelah input. Kotak centang adalah
-                         saudaranya, jadi berhasil.
-    group-has-checked:   :has() pada seluruh label, jadi menjangkau judul walaupun
-                         judulnya bersarang dua tingkat.
-  Tukar keduanya dan barisnya jadi setengah tertata — bug lima menit yang layak ditemui sekali.
--->
-
 <body>
-
   <div>
 
     <!-- ================= HEADER ================= -->
@@ -44,11 +19,8 @@
         </div>
         <span>R</span>
       </div>
-
       <!-- progres: lintasan dengan isian selebar tetap -->
-      <div>
-        <div></div>
-      </div>
+      <div><div></div></div>
     </header>
 
     <!-- ================= FORMULIR TAMBAH =================
@@ -65,176 +37,42 @@
          Pil aktif memakai bg-neutral-900 text-white, tanpa border. -->
     <nav>
       <a href="#">Semua <span>8</span></a>
-      <a href="#">Hari
-        ini <span>3</span></a>
+      <a href="#">Hari ini <span>3</span></a>
       <a href="#">Mendatang</a>
-      <a href="#">Selesai</a>
-      <a href="#">
-        <span>⧉</span> Urutkan
-      </a>
     </nav>
 
     <!-- ================= DAFTAR TUGAS ================= -->
     <section>
-
       <!-- label bagian + pelipat -->
-      <div>
-        <h2>Hari ini</h2>
-        <button>Sembunyikan</button>
-      </div>
-
+      <div><h2>Hari ini</h2><button>Sembunyikan</button></div>
       <ul>
-
-        <!-- TUGAS: belum selesai, prioritas tinggi -->
-        <li>
-          <label>
-            <input type="checkbox" />
-            <!-- kotak tiruan: digambar dengan border, terisi saat dipilih -->
-            <span>✓</span>
-
-            <div>
-              <p>
-                Kirim faktur revisi ke Kopi Kita
-              </p>
-              <div>
-                <span>Tinggi</span>
-                <span>Keuangan</span>
-                <span>· 17.00</span>
-              </div>
-            </div>
-
-            <span>⋯</span>
-          </label>
-        </li>
-
-        <!-- TASK: normal -->
-        <li>
-          <label>
-            <input type="checkbox" />
-            <span>✓</span>
-
-            <div>
-              <p>
-                Periksa naskah landing page sebelum rapat tim
-              </p>
-              <div>
-                <span>Pemasaran</span>
-                <span>· 13.30</span>
-              </div>
-            </div>
-
-            <span>⋯</span>
-          </label>
-        </li>
-
         <!-- TUGAS: sudah selesai — perhatikan atribut checked -->
-        <li>
-          <label>
-            <input type="checkbox" checked />
-            <span>✓</span>
-
-            <div>
-              <p>
-                Catatan rapat harian ke Notion
-              </p>
-              <div>
-                <span>Tim</span>
-                <span>· 09.15</span>
-              </div>
-            </div>
-
-            <span>⋯</span>
-          </label>
-        </li>
-
+        <li><label>
+          <input type="checkbox" checked /><span>✓</span>
+          <div><p>Catatan rapat harian ke Notion</p><div><span>Tim</span><span>· 09.15</span></div></div><span>⋯</span></label></li>
         <!-- TUGAS: judul panjang, membuktikan min-w-0 + line-clamp -->
-        <li>
-          <label>
-            <input type="checkbox" />
-            <span>✓</span>
-
-            <div>
-              <p>
-                Susun dek angka kuartalan dan kirim draf pertamanya ke tim keuangan untuk dikomentari sebelum Jumat
-              </p>
-              <div>
-                <span>Nanti</span>
-                <span>· Jum</span>
-              </div>
-            </div>
-
-            <span>⋯</span>
-          </label>
-        </li>
-
+        <li><label>
+          <input type="checkbox" /><span>✓</span>
+          <div><p>Susun dek angka kuartalan dan kirim draf pertamanya ke tim keuangan untuk dikomentari sebelum Jumat</p><div><span>Nanti</span><span>· Jum</span></div></div><span>⋯</span></label></li>
       </ul>
-
       <!-- baris tambah langsung: satu item daftar yang berupa tombol -->
-      <button>
-        <span>+</span>
-        Tambah tugas
-      </button>
+      <button><span>+</span>Tambah tugas</button>
     </section>
 
     <!-- ================= BAGIAN TERLAMBAT =================
          Memperlihatkan aksen berbeda per bagian, bukan per item. -->
     <section>
-      <div>
-        <h2>Terlambat · 2</h2>
-        <button>Jadwalkan ulang
-          semua</button>
-      </div>
-
+      <div><h2>Terlambat</h2><button>Jadwalkan ulang semua</button></div>
       <ul>
-        <li>
-          <label>
-            <input type="checkbox" />
-            <span>✓</span>
-            <div>
-              <p>
-                Perpanjang domain sebelum kedaluwarsa</p>
-              <p>Terlambat 2 hari</p>
-            </div>
-          </label>
-        </li>
-        <li>
-          <label>
-            <input type="checkbox" />
-            <span>✓</span>
-            <div>
-              <p>
-                Balas utas masukan desain</p>
-              <p>Terlambat 1 hari</p>
-            </div>
-          </label>
-        </li>
+        <li><label>
+          <input type="checkbox" /><span>✓</span>
+          <div><p>Perpanjang domain sebelum kedaluwarsa</p><p>Terlambat 2 hari</p></div></label></li>
       </ul>
     </section>
 
-    <!-- ================= TAMPILAN KOSONG =================
-         Sebuah contoh, bukan bagian dari daftar di atas: inilah yang ditampilkan
-         saat filter tidak menemukan apa pun. `py-12` memberinya udara, dan cincin
-         di sekitar lingkaran memberinya bobot tanpa bayangan. -->
-    <section>
-      <p>Tampilan kosong — saat filter
-        tidak menemukan apa pun</p>
-      <div>
-        ✓</div>
-      <h3>Tidak ada sisa untuk hari ini</h3>
-      <p>
-        Semua tugas sudah dicentang. Nikmati saja — yang baru akan datang tak lama lagi.
-      </p>
-      <button>Rencanakan
-        besok</button>
-    </section>
-
     <!-- ================= FOOTER ================= -->
-    <footer>
-      <p><span>5</span> tersisa</p>
-      <button>Hapus yang selesai</button>
-    </footer>
+    <footer><p><span>5</span> tersisa</p><button>Hapus yang selesai</button></footer>
 
   </div>
 </body>
-
 </html>

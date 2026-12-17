@@ -1,114 +1,42 @@
 <!doctype html>
 <html lang="id">
-
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>21 · Pencatat Pengeluaran</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<!--
-  PROYEK 21 — PENCATAT PENGELUARAN
-  Konsep: satu angka adalah bintangnya — sisanya pendukung baginya
-            · bilah anggaran dari utility lebar pecahan (w-3/5, tanpa atribut style)
-            · daftar ponsel yang menjadi tabel buku besar di sm: baris yang sama,
-              kolom berlebar tetap (w-24 / w-28) dibangun dengan flex + flex-1
-            · min-w-0 pada deskripsi, shrink-0 pada nominal dan tanda ✕
-            · tabular-nums agar digit sejajar dari kolom ke kolom
-            · satu state CSS-only sungguhan: group-has-checked meredupkan tagihan terbagi
-
-  Batas yang jujur, sama seperti berkas lain di sini: menambah pengeluaran dan
-  menghapusnya butuh JavaScript dan penyimpanan. Formulir dan tanda ✕ di bawah adalah
-  kerangka layar itu — kelasnya yang kamu simpan, kabelnya yang kamu tambah.
-  Semua yang bisa kamu lihat adalah keputusan Tailwind yang bekerja.
-
-  Satu interaksi yang BENAR-BENAR nyata ada di bawah: checkbox per baris,
-  `peer-checked` mewarnai kotaknya, `group-has-checked` menjangkau turun ke teksnya.
--->
-
 <body>
-
   <div>
-
     <!-- ================= HEADER ================= -->
     <header>
       <div>
-        <div>
-          <p>Maret 2025 · 9 catatan</p>
-          <h1>Ke mana uangnya pergi</h1>
-        </div>
+        <div><p>Maret 2025 · 9 catatan</p><h1>Ke mana uangnya pergi</h1></div>
         <!-- stepper bulan: dua ketukan, tanpa dropdown yang perlu ditata -->
-        <div>
-          <button type="button" aria-label="Bulan sebelumnya">❮</button>
-          <button type="button" aria-label="Bulan berikutnya">❯</button>
-        </div>
+        <div><button type="button" aria-label="Bulan sebelumnya">❮</button><button type="button" aria-label="Bulan berikutnya">❯</button></div>
       </div>
-
       <!-- ============ SI BINTANG: pengeluaran bulan ini ============
            Pasangan sejajar baseline: lambang mata uang kecil, angkanya
            tidak. `items-baseline` menjaga keduanya di garis yang sama berapa pun
            besar angkanya. -->
       <section>
-        <div>
-          <div>
-            <p>Terpakai sejauh ini</p>
-            <p>
-              <span>Rp</span>
-              <span>1.200.000</span>
-            </p>
-          </div>
-          <div>
-            <p>Anggaran</p>
-            <p>2.000.000</p>
-          </div>
-        </div>
-
+        <div><div><p>Terpakai sejauh ini</p><p><span>Rp</span><span>1.200.000</span></p></div><div><p>Anggaran</p><p>2.000.000</p></div></div>
         <!-- lintasan dan isian — isiannya utility pecahan, tidak lebih -->
-        <div>
-          <div></div>
-        </div>
-        <div>
-          <span>60% terpakai</span>
-          <span>Sisa Rp 800.000 · 19 hari</span>
-        </div>
+        <div><div></div></div>
+        <div><span>60% terpakai</span><span>Sisa Rp 800.000 · 19 hari</span></div>
       </section>
     </header>
-
     <!-- ================= FORMULIR TAMBAH =================
          Ponsel: tiga baris bertumpuk. sm: satu baris, dan deskripsi mendapat
          `flex-1` yang tidak dilepas tiga lainnya. -->
     <form>
       <div>
-
+        <div><span>+</span><label for="desc">Untuk apa pengeluaranmu</label><input id="desc" type="text" placeholder="Untuk apa pengeluaranmu?" /></div>
         <div>
-          <span>+</span>
-          <label for="desc">Untuk apa pengeluaranmu</label>
-          <input id="desc" type="text" placeholder="Untuk apa pengeluaranmu?" />
-        </div>
-
-        <div>
-          <div>
-            <label for="cat">Kategori</label>
-            <select id="cat">
-              <option>Makan</option>
-              <option>Transport</option>
-              <option>Tagihan</option>
-              <option>Hiburan</option>
-            </select>
-            <span>▾</span>
-          </div>
-
-          <div>
-            <label for="amount">Jumlah</label>
-            <span>Rp</span>
-            <input id="amount" inputmode="numeric" placeholder="0" />
-          </div>
-
-          <button type="button">Tambah</button>
-        </div>
+          <div><label for="cat">Kategori</label><select id="cat"><option>Makan</option><option>Transport</option><option>Tagihan</option><option>Hiburan</option></select><span>▾</span></div>
+          <div><label for="amount">Jumlah</label><span>Rp</span><input id="amount" inputmode="numeric" placeholder="0" /></div><button type="button">Tambah</button></div>
       </div>
     </form>
-
     <!-- ================= FILTER =================
          Rail dengan snap di ponsel, baris biasa mulai sm. Pil aktif melepas
          border-nya dan jadi gelap — status terpilih termurah yang mungkin.
@@ -116,251 +44,29 @@
          mereka jadi perkabelan radio + :has(), yaitu proyek berikutnya. -->
     <nav>
       <a href="#" aria-current="page">Semua <span>9</span></a>
-      <a href="#">Makan
-        <span>3</span></a>
-      <a href="#">Transport
-        <span>2</span></a>
-      <a href="#">Tagihan
-        <span>2</span></a>
-      <a href="#">Hiburan
-        <span>2</span></a>
-      <button>
-        <span>⇅</span> Urutkan
-      </button>
+      <a href="#">Makan <span>3</span></a>
+      <a href="#">Transport <span>2</span></a>
     </nav>
-
     <!-- ================= BUKU BESAR =================
-         Satu kartu, tiga kelompok tanggal. Tidak ada yang berubah antara ponsel dan
+         Satu kartu, dua kelompok tanggal. Tidak ada yang berubah antara ponsel dan
          desktop kecuali: header kolom muncul, chip kategori keluar
          dari kolom deskripsi ke kolomnya sendiri, dan nominalnya melebar. -->
     <section>
-
       <!-- header kolom: tabelnya hanya ada mulai sm -->
-      <div>
-        <span></span>
-        <span>Deskripsi</span>
-        <span>Kategori</span>
-        <span>Jumlah</span>
-        <span></span>
-      </div>
-
-      <!-- ---------- KELOMPOK: hari ini ---------- -->
-      <div>
-        <div>
-          <h2>Hari ini · 12 Mar</h2>
-          <span>Rp 680.000</span>
-        </div>
-      </div>
+      <div><span></span><span>Deskripsi</span><span>Kategori</span><span>Jumlah</span><span></span></div>
       <ul>
-
-        <li>
-          <span>☕</span>
-          <div>
-            <p>Kopi susu, Dago</p>
-            <p>Makan · tunai</p>
-          </div>
-          <span>
-            <span>Makan</span>
-          </span>
-          <span>
-            <span>−</span><span>45.000</span>
-          </span>
-          <button type="button" aria-label="Hapus Kopi susu, Dago">✕</button>
-        </li>
-
-        <li>
-          <span>⇄</span>
-          <div>
-            <p>Shell, Pasteur — tangki penuh</p>
-            <p>Transport · debit</p>
-          </div>
-          <span>
-            <span>Transport</span>
-          </span>
-          <span>
-            <span>−</span><span>350.000</span>
-          </span>
-          <button type="button" aria-label="Hapus Shell, Pasteur">✕</button>
-        </li>
-
-        <li>
-          <span>☕</span>
-          <div>
-            <p>Superindo</p>
-            <p>Makan · QRIS</p>
-          </div>
-          <span>
-            <span>Makan</span>
-          </span>
-          <span>
-            <span>−</span><span>285.000</span>
-          </span>
-          <button type="button" aria-label="Hapus Superindo">✕</button>
-        </li>
-
-      </ul>
-
-      <!-- ---------- KELOMPOK: kemarin ---------- -->
-      <div>
-        <div>
-          <h2>Kemarin · 11 Mar</h2>
-          <span>Rp 60.000</span>
-        </div>
-      </div>
-      <ul>
-
-        <li>
-          <span>⇄</span>
-          <div>
-            <p>Gojek ke kampus</p>
-            <p>Transport · tunai</p>
-          </div>
-          <span>
-            <span>Transport</span>
-          </span>
-          <span>
-            <span>−</span><span>32.000</span>
-          </span>
-          <button type="button" aria-label="Hapus Gojek ke kampus">✕</button>
-        </li>
-
-        <li>
-          <span>☕</span>
-          <div>
-            <p>Warteg — makan siang</p>
-            <p>Makan · tunai</p>
-          </div>
-          <span>
-            <span>Makan</span>
-          </span>
-          <span>
-            <span>−</span><span>28.000</span>
-          </span>
-          <button type="button" aria-label="Hapus makan siang">✕</button>
-        </li>
-
-      </ul>
-
-      <!-- ---------- KELOMPOK: Minggu lalu ---------- -->
-      <div>
-        <div>
-          <h2>Minggu · 9 Mar</h2>
-          <span>Rp 460.000</span>
-        </div>
-      </div>
-      <ul>
-
-        <li>
-          <span>⚡</span>
-          <div>
-            <p>Token PLN</p>
-            <p>Tagihan · QRIS</p>
-          </div>
-          <span>
-            <span>Tagihan</span>
-          </span>
-          <span>
-            <span>−</span><span>200.000</span>
-          </span>
-          <button type="button" aria-label="Hapus token PLN">✕</button>
-        </li>
-
-        <li>
-          <span>⚡</span>
-          <div>
-            <p>Telkomsel 25 GB</p>
-            <p>Tagihan · e-wallet</p>
-          </div>
-          <span>
-            <span>Tagihan</span>
-          </span>
-          <span>
-            <span>−</span><span>100.000</span>
-          </span>
-          <button type="button" aria-label="Hapus Telkomsel">✕</button>
-        </li>
-
-        <li>
-          <span>▶</span>
-          <div>
-            <p>Tiket bioskop</p>
-            <p>Hiburan · debit</p>
-          </div>
-          <span>
-            <span>Hiburan</span>
-          </span>
-          <span>
-            <span>−</span><span>60.000</span>
-          </span>
-          <button type="button" aria-label="Hapus tiket bioskop">✕</button>
-        </li>
-
-        <li>
-          <span>▶</span>
-          <div>
-            <p>Hoodie, Uniqlo</p>
-            <p>Hiburan · debit</p>
-          </div>
-          <span>
-            <span>Hiburan</span>
-          </span>
-          <span>
-            <span>−</span><span>100.000</span>
-          </span>
-          <button type="button" aria-label="Hapus hoodie">✕</button>
-        </li>
-
-      </ul>
-
-    </section>
-
-    <!-- ================= CONTOH CSS-ONLY =================
-         Satu-satunya hal di halaman ini yang benar-benar merespons klik.
-         `peer-checked` mewarnai kotaknya (saudara), `group-has-checked/task`
-         menjangkau judulnya walaupun bersarang (turunan). -->
-    <section>
-      <p>Contoh · tagihan terbagi</p>
-      <h2>Centang baris untuk menandai sudah dibayar</h2>
-      <p>
-        Tanpa JavaScript. Checkbox sungguhan, kotak <code>peer-checked</code> dan
-        judul <code>group-has-checked</code>.
-      </p>
-
-      <ul>
-        <li>
-          <label>
-            <input type="checkbox" />
-            <span>✓</span>
-            <div>
-              <p>
-                Bioskop, dibagi 2</p>
-              <p>Dimas ganti hari Jumat</p>
-            </div>
-            <span>−30.000</span>
-          </label>
-        </li>
-        <li>
-          <label>
-            <input type="checkbox" checked />
-            <span>✓</span>
-            <div>
-              <p>
-                Belanja, dibayar kantor</p>
-              <p>Diganti 10 Mar</p>
-            </div>
-            <span>−285.000</span>
-          </label>
-        </li>
+        <!-- ---------- KELOMPOK: hari ini ---------- -->
+        <li><div><h2>Hari ini · 12 Mar</h2><span>Rp 680.000</span></div></li>
+        <li><span>☕</span><div><p>Kopi susu, Dago</p><p>Makan · tunai</p></div>
+          <span><span>Makan</span></span><span><span>−</span><span>45.000</span></span><button type="button" aria-label="Hapus Kopi susu, Dago">✕</button></li>
+        <!-- ---------- KELOMPOK: kemarin ---------- -->
+        <li><div><h2>Kemarin · 11 Mar</h2><span>Rp 60.000</span></div></li>
+        <li><span>⇄</span><div><p>Shell, Pasteur — tangki penuh</p><p>Transport · debit</p></div>
+          <span><span>Transport</span></span><span><span>−</span><span>350.000</span></span><button type="button" aria-label="Hapus Shell, Pasteur">✕</button></li>
       </ul>
     </section>
-
     <!-- ================= FOOTER ================= -->
-    <footer>
-      <p><span>9</span> catatan · <span>Rp 1.200.000</span> keluar</p>
-      <button type="button">Hapus semua</button>
-    </footer>
-
+    <footer><p><span>9</span> catatan · <span>Rp 1.200.000</span> keluar</p><button type="button">Hapus semua</button></footer>
   </div>
 </body>
-
 </html>
