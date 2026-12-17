@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="id">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>11 · Aplikasi Daftar Tugas</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-</head>
-<!--
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>11 · Aplikasi Daftar Tugas</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+    <!--
   PROYEK 11 — APLIKASI DAFTAR TUGAS
   Konsep: checkbox sungguhan, ditata dengan peer-checked: — tanpa JavaScript
             · status formulir dengan focus: / placeholder:
@@ -28,60 +28,74 @@
                          judulnya bersarang dua tingkat.
   Tukar keduanya dan barisnya jadi setengah tertata — bug lima menit yang layak ditemui sekali.
 -->
-<!-- <body> min-h-dvh = tinggi minimum setinggi layar dinamis ·
+    <!-- <body> min-h-dvh = tinggi minimum setinggi layar dinamis ·
             bg-stone-100 = latar halaman abu-hangat · text-neutral-900 = teks hampir hitam ·
             antialiased = haluskan tepi huruf · sm:py-10 = ≥640px: padding vertikal 2.5rem -->
-<body class="min-h-dvh bg-stone-100 text-neutral-900 antialiased sm:py-10">
-  <!-- <div> mx-auto = margin kiri-kanan auto → blok ke tengah · w-full = lebar 100% induk ·
+    <body class="min-h-dvh bg-stone-100 text-neutral-900 antialiased sm:py-10">
+        <!-- <div> mx-auto = margin kiri-kanan auto → blok ke tengah · w-full = lebar 100% induk ·
              max-w-xl = lebar maksimum 36rem · px-4 = padding kiri-kanan 1rem ·
              sm:px-6 = ≥640px: padding horizontal 1.5rem -->
-  <div class="mx-auto w-full max-w-xl px-4 sm:px-6">
-
-    <!-- ================= HEADER ================= -->
-    <!-- <header> pt-8 = padding atas 2rem · sm:pt-0 = ≥640px: hapus padding atas -->
-    <header class="pt-8 sm:pt-0">
-      <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
+        <div class="mx-auto w-full max-w-xl px-4 sm:px-6">
+            <!-- ================= HEADER ================= -->
+            <!-- <header> pt-8 = padding atas 2rem · sm:pt-0 = ≥640px: hapus padding atas -->
+            <header class="pt-8 sm:pt-0">
+                <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
                  items-start = rata awal (atas) pada sumbu silang ·
                  justify-between = dorong anak ke dua ujung ·
                  gap-4 = jarak antar anak 1rem -->
-      <div class="flex items-start justify-between gap-4">
-        <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja -->
-        <div class="min-w-0">
-          <!-- <p> text-sm = ukuran huruf 0.875rem · font-medium = ketebalan 500 ·
+                <div class="flex items-start justify-between gap-4">
+                    <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja -->
+                    <div class="min-w-0">
+                        <!-- <p> text-sm = ukuran huruf 0.875rem · font-medium = ketebalan 500 ·
                    text-emerald-700 = teks hijau tua -->
-          <p class="text-sm font-medium text-emerald-700">Rabu, 12 Maret</p>
-          <!-- <h1> mt-1 = margin atas 0.25rem · text-2xl = ukuran huruf 1.5rem ·
+                        <p class="text-sm font-medium text-emerald-700">
+                            Rabu, 12 Maret
+                        </p>
+                        <!-- <h1> mt-1 = margin atas 0.25rem · text-2xl = ukuran huruf 1.5rem ·
                     font-bold = ketebalan 700 · tracking-tight = rapatkan antarhuruf ·
                     text-balance = seimbangkan panjang tiap baris ·
                     sm:text-3xl = ≥640px: huruf 1.875rem -->
-          <h1 class="mt-1 text-2xl font-bold tracking-tight text-balance sm:text-3xl">Selamat pagi, Rani</h1>
-          <!-- <p> mt-1 = margin atas 0.25rem · text-sm = ukuran huruf 0.875rem ·
+                        <h1
+                            class="mt-1 text-2xl font-bold tracking-tight text-balance sm:text-3xl"
+                        >
+                            Selamat pagi, Rani
+                        </h1>
+                        <!-- <p> mt-1 = margin atas 0.25rem · text-sm = ukuran huruf 0.875rem ·
                    text-neutral-500 = teks abu-abu sedang -->
-          <p class="mt-1 text-sm text-neutral-500">3 dari 8 selesai. Jaga rentetannya.</p>
-        </div>
-        <!-- <span> grid = display:grid · size-11 = sisi 2.75rem (lebar = tinggi) ·
+                        <p class="mt-1 text-sm text-neutral-500">
+                            3 dari 8 selesai. Jaga rentetannya.
+                        </p>
+                    </div>
+                    <!-- <span> grid = display:grid · size-11 = sisi 2.75rem (lebar = tinggi) ·
                     shrink-0 = jangan pernah menyusut saat ruang sempit ·
                     place-items-center = isi grid rata tengah dua arah ·
                     rounded-full = sudut membulat penuh (pill/lingkaran) ·
                     bg-emerald-600 = latar hijau · text-base = ukuran huruf 1rem ·
                     font-bold = ketebalan 700 · text-white = teks putih -->
-        <span class="grid size-11 shrink-0 place-items-center rounded-full bg-emerald-600 text-base font-bold text-white">R</span>
-      </div>
-      <!-- progres: lintasan dengan isian selebar tetap -->
-      <!-- <div> mt-5 = margin atas 1.25rem · h-2 = tinggi 0.5rem ·
+                    <span
+                        class="grid size-11 shrink-0 place-items-center rounded-full bg-emerald-600 text-base font-bold text-white"
+                        >R</span
+                    >
+                </div>
+                <!-- progres: lintasan dengan isian selebar tetap -->
+                <!-- <div> mt-5 = margin atas 1.25rem · h-2 = tinggi 0.5rem ·
                  w-full = lebar 100% induk · overflow-hidden = potong isi yang meluber ·
                  rounded-full = sudut membulat penuh (pill/lingkaran) ·
                  bg-neutral-200 = latar abu-abu (lintasan) -->
-      <!-- <div> h-full = tinggi 100% induk · w-1/3 = lebar sepertiga (33%) ·
+                <!-- <div> h-full = tinggi 100% induk · w-1/3 = lebar sepertiga (33%) ·
                  rounded-full = sudut membulat penuh (pill/lingkaran) ·
                  bg-emerald-600 = latar hijau -->
-      <div class="mt-5 h-2 w-full overflow-hidden rounded-full bg-neutral-200"><div class="h-full w-1/3 rounded-full bg-emerald-600"></div></div>
-    </header>
+                <div
+                    class="mt-5 h-2 w-full overflow-hidden rounded-full bg-neutral-200"
+                >
+                    <div class="h-full w-1/3 rounded-full bg-emerald-600"></div>
+                </div>
+            </header>
 
-    <!-- ================= FORMULIR TAMBAH =================
+            <!-- ================= FORMULIR TAMBAH =================
          `flex` + `min-w-0` pada pembungkus agar input bisa menyusut.
          focus-within mewarnai seluruh kolom, bukan hanya garis kursor. -->
-    <!-- <form> mt-6 = margin atas 1.5rem · flex = display:flex → anak sejajar satu sumbu ·
+            <!-- <form> mt-6 = margin atas 1.5rem · flex = display:flex → anak sejajar satu sumbu ·
                 items-center = rata tengah pada sumbu silang ·
                 gap-2 = jarak antar anak 0.5rem · rounded-2xl = sudut 1rem ·
                 border = garis tepi 1px · border-neutral-200 = warna garis abu-abu muda ·
@@ -90,47 +104,63 @@
                 focus-within:border-emerald-500 = anak mana pun fokus: seluruh kolom bergaris hijau ·
                 focus-within:ring-4 = anak mana pun fokus: cincin 4px di sekeliling kolom ·
                 focus-within:ring-emerald-500/10 = cincin fokus hijau 10% (sangat tipis) -->
-    <form class="mt-6 flex items-center gap-2 rounded-2xl border border-neutral-200 bg-white p-2 shadow-sm transition focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-500/10">
-      <!-- <span> pl-2 = padding kiri 0.5rem · pr-1 = padding kanan 0.25rem ·
+            <form
+                class="mt-6 flex items-center gap-2 rounded-2xl border border-neutral-200 bg-white p-2 shadow-sm transition focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-500/10"
+            >
+                <!-- <span> pl-2 = padding kiri 0.5rem · pr-1 = padding kanan 0.25rem ·
                   text-lg = ukuran huruf 1.125rem · text-neutral-400 = teks abu-abu muda -->
-      <span class="pl-2 pr-1 text-lg text-neutral-400">+</span>
-      <!-- <input> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
+                <span class="pl-2 pr-1 text-lg text-neutral-400">+</span>
+                <!-- <input> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
                    flex-1 = ambil seluruh sisa ruang ·
                    bg-transparent = latar tembus pandang ·
                    py-2 = padding atas-bawah 0.5rem · text-sm = ukuran huruf 0.875rem ·
                    outline-none = buang garis fokus bawaan ·
                    placeholder:text-neutral-400 = teks placeholder abu-abu muda ·
                    sm:text-base = ≥640px: huruf 1rem -->
-      <input type="text" placeholder="Apa yang perlu dikerjakan hari ini?" class="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-neutral-400 sm:text-base" />
-      <!-- <button> shrink-0 = jangan pernah menyusut saat ruang sempit ·
+                <input
+                    type="text"
+                    placeholder="Apa yang perlu dikerjakan hari ini?"
+                    class="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-neutral-400 sm:text-base"
+                />
+                <!-- <button> shrink-0 = jangan pernah menyusut saat ruang sempit ·
                     rounded-xl = sudut 0.75rem · bg-neutral-900 = latar hampir hitam ·
                     px-4 = padding kiri-kanan 1rem · py-2 = padding atas-bawah 0.5rem ·
                     text-sm = ukuran huruf 0.875rem · font-semibold = ketebalan 600 ·
                     text-white = teks putih ·
                     transition = animasi halus saat properti berubah ·
                     hover:bg-neutral-700 = saat disorot: tombol jadi abu gelap -->
-      <button type="button" class="shrink-0 rounded-xl bg-neutral-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700">Tambah</button>
-    </form>
+                <button
+                    type="button"
+                    class="shrink-0 rounded-xl bg-neutral-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-700"
+                >
+                    Tambah
+                </button>
+            </form>
 
-    <!-- ================= FILTER =================
+            <!-- ================= FILTER =================
          Di ponsel ini rail dengan snap; mulai sm cukup satu baris.
          Pil aktif memakai bg-neutral-900 text-white, tanpa border. -->
-    <!-- <nav> mt-6 = margin atas 1.5rem · flex = display:flex → anak sejajar satu sumbu ·
+            <!-- <nav> mt-6 = margin atas 1.5rem · flex = display:flex → anak sejajar satu sumbu ·
                gap-1.5 = jarak antar anak 0.375rem ·
                overflow-x-auto = gulir mendatar bila isi lebih lebar ·
                pb-1 = padding bawah 0.25rem ·
                -mx-1 = margin negatif → menembus padding induk ·
                px-1 = padding kiri-kanan 0.25rem -->
-    <nav class="mt-6 flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
-      <!-- <a> shrink-0 = jangan pernah menyusut saat ruang sempit ·
+            <nav class="mt-6 flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
+                <!-- <a> shrink-0 = jangan pernah menyusut saat ruang sempit ·
                rounded-full = sudut membulat penuh (pill/lingkaran) ·
                bg-neutral-900 = latar hampir hitam · px-3.5 = padding kiri-kanan 0.875rem ·
                py-1.5 = padding atas-bawah 0.375rem · text-sm = ukuran huruf 0.875rem ·
                font-medium = ketebalan 500 · text-white = teks putih -->
-      <!-- <span> ml-1 = margin kiri 0.25rem · text-xs = ukuran huruf 0.75rem ·
+                <!-- <span> ml-1 = margin kiri 0.25rem · text-xs = ukuran huruf 0.75rem ·
                   text-neutral-400 = teks abu-abu muda -->
-      <a href="#" class="shrink-0 rounded-full bg-neutral-900 px-3.5 py-1.5 text-sm font-medium text-white">Semua <span class="ml-1 text-xs text-neutral-400">8</span></a>
-      <!-- <a> shrink-0 = jangan pernah menyusut saat ruang sempit ·
+                <a
+                    href="#"
+                    class="shrink-0 rounded-full bg-neutral-900 px-3.5 py-1.5 text-sm font-medium text-white"
+                    >Semua
+                    <span class="ml-1 text-xs text-neutral-400">8</span></a
+                >
+                <!-- <a> shrink-0 = jangan pernah menyusut saat ruang sempit ·
                rounded-full = sudut membulat penuh (pill/lingkaran) ·
                border = garis tepi 1px · border-neutral-200 = warna garis abu-abu muda ·
                bg-white = latar putih · px-3.5 = padding kiri-kanan 0.875rem ·
@@ -138,10 +168,15 @@
                font-medium = ketebalan 500 · text-neutral-600 = teks abu-abu agak gelap ·
                transition = animasi halus saat properti berubah ·
                hover:bg-neutral-50 = saat disorot: latar abu muda -->
-      <!-- <span> ml-1 = margin kiri 0.25rem · text-xs = ukuran huruf 0.75rem ·
+                <!-- <span> ml-1 = margin kiri 0.25rem · text-xs = ukuran huruf 0.75rem ·
                   text-neutral-400 = teks abu-abu muda -->
-      <a href="#" class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50">Hari ini <span class="ml-1 text-xs text-neutral-400">3</span></a>
-      <!-- <a> shrink-0 = jangan pernah menyusut saat ruang sempit ·
+                <a
+                    href="#"
+                    class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50"
+                    >Hari ini
+                    <span class="ml-1 text-xs text-neutral-400">3</span></a
+                >
+                <!-- <a> shrink-0 = jangan pernah menyusut saat ruang sempit ·
                rounded-full = sudut membulat penuh (pill/lingkaran) ·
                border = garis tepi 1px · border-neutral-200 = warna garis abu-abu muda ·
                bg-white = latar putih · px-3.5 = padding kiri-kanan 0.875rem ·
@@ -149,35 +184,54 @@
                font-medium = ketebalan 500 · text-neutral-600 = teks abu-abu agak gelap ·
                transition = animasi halus saat properti berubah ·
                hover:bg-neutral-50 = saat disorot: latar abu muda -->
-      <a href="#" class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50">Mendatang</a>
-    </nav>
+                <a
+                    href="#"
+                    class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50"
+                    >Mendatang</a
+                >
+            </nav>
 
-    <!-- ================= DAFTAR TUGAS ================= -->
-    <!-- <section> mt-4 = margin atas 1rem · overflow-hidden = potong isi yang meluber ·
+            <!-- ================= DAFTAR TUGAS ================= -->
+            <!-- <section> mt-4 = margin atas 1rem · overflow-hidden = potong isi yang meluber ·
                    rounded-2xl = sudut 1rem · border = garis tepi 1px ·
                    border-neutral-200 = warna garis abu-abu muda · bg-white = latar putih ·
                    shadow-sm = bayangan halus -->
-    <section class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
-      <!-- label bagian + pelipat -->
-      <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
+            <section
+                class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+            >
+                <!-- label bagian + pelipat -->
+                <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
                  items-center = rata tengah pada sumbu silang ·
                  justify-between = dorong anak ke dua ujung ·
                  border-b = garis tepi bawah saja ·
                  border-neutral-100 = warna garis abu-abu sangat muda ·
                  px-4 = padding kiri-kanan 1rem · py-2.5 = padding atas-bawah 0.625rem -->
-      <!-- <h2> text-xs = ukuran huruf 0.75rem · font-semibold = ketebalan 600 ·
+                <!-- <h2> text-xs = ukuran huruf 0.75rem · font-semibold = ketebalan 600 ·
                 uppercase = huruf besar semua · tracking-wider = renggangkan antarhuruf ·
                 text-neutral-500 = teks abu-abu sedang -->
-      <!-- <button> text-xs = ukuran huruf 0.75rem · font-medium = ketebalan 500 ·
+                <!-- <button> text-xs = ukuran huruf 0.75rem · font-medium = ketebalan 500 ·
                     text-neutral-400 = teks abu-abu muda ·
                     transition = animasi halus saat properti berubah ·
                     hover:text-neutral-700 = saat disorot: teks jadi abu gelap -->
-      <div class="flex items-center justify-between border-b border-neutral-100 px-4 py-2.5"><h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Hari ini</h2><button class="text-xs font-medium text-neutral-400 transition hover:text-neutral-700">Sembunyikan</button></div>
-      <!-- <ul> divide-y = garis pemisah antar anak berurutan ·
+                <div
+                    class="flex items-center justify-between border-b border-neutral-100 px-4 py-2.5"
+                >
+                    <h2
+                        class="text-xs font-semibold uppercase tracking-wider text-neutral-500"
+                    >
+                        Hari ini
+                    </h2>
+                    <button
+                        class="text-xs font-medium text-neutral-400 transition hover:text-neutral-700"
+                    >
+                        Sembunyikan
+                    </button>
+                </div>
+                <!-- <ul> divide-y = garis pemisah antar anak berurutan ·
                 divide-neutral-100 = warna garis pemisah abu-abu muda -->
-      <ul class="divide-y divide-neutral-100">
-        <!-- TUGAS: sudah selesai — perhatikan atribut checked -->
-        <!-- <label> group/task = beri nama grup 'task' agar beberapa grup bisa hidup berdampingan ·
+                <ul class="divide-y divide-neutral-100">
+                    <!-- TUGAS: sudah selesai — perhatikan atribut checked -->
+                    <!-- <label> group/task = beri nama grup 'task' agar beberapa grup bisa hidup berdampingan ·
                      flex = display:flex → anak sejajar satu sumbu ·
                      cursor-pointer = kursor berubah jadi tangan ·
                      items-start = rata awal (atas) pada sumbu silang ·
@@ -185,10 +239,13 @@
                      py-3.5 = padding atas-bawah 0.875rem ·
                      transition = animasi halus saat properti berubah ·
                      hover:bg-stone-50 = saat disorot: latar abu-hangat -->
-        <li><label class="group/task flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-stone-50">
-          <!-- <input> peer = tandai input ini sebagai kembar → saudaranya bisa bereaksi ·
+                    <li>
+                        <label
+                            class="group/task flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-stone-50"
+                        >
+                            <!-- <input> peer = tandai input ini sebagai kembar → saudaranya bisa bereaksi ·
                        sr-only = sembunyikan visual, tetap terbaca pembaca layar -->
-          <!-- <span> mt-0.5 = margin atas 0.125rem · grid = display:grid ·
+                            <!-- <span> mt-0.5 = margin atas 0.125rem · grid = display:grid ·
                       size-5 = sisi 1.25rem (lebar = tinggi) ·
                       shrink-0 = jangan pernah menyusut saat ruang sempit ·
                       place-items-center = isi grid rata tengah dua arah ·
@@ -202,36 +259,65 @@
                       peer-checked:text-white = saat dicentang: tanda ✓ jadi putih ·
                       peer-focus-visible:ring-4 = saat fokus keyboard: cincin 4px ·
                       peer-focus-visible:ring-emerald-500/30 = warna cincin fokus hijau 30% -->
-          <input type="checkbox" class="peer sr-only" checked /><span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-neutral-300 text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/30">✓</span>
-          <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
+                            <input
+                                type="checkbox"
+                                class="peer sr-only"
+                                checked
+                            /><span
+                                class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-neutral-300 text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/30"
+                                >✓</span
+                            >
+                            <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
                      flex-1 = ambil seluruh sisa ruang -->
-          <!-- <p> text-sm = ukuran huruf 0.875rem · font-medium = ketebalan 500 ·
+                            <!-- <p> text-sm = ukuran huruf 0.875rem · font-medium = ketebalan 500 ·
                    leading-snug = jarak baris rapat (1.375) ·
                    text-neutral-900 = teks hampir hitam ·
                    transition = animasi halus saat properti berubah ·
                    group-has-checked/task:text-neutral-400 = grup berisi input tercentang → judul jadi abu-abu ·
                    group-has-checked/task:line-through = grup berisi input tercentang → judul dicoret -->
-          <!-- <div> mt-1.5 = margin atas 0.375rem ·
+                            <!-- <div> mt-1.5 = margin atas 0.375rem ·
                      flex = display:flex → anak sejajar satu sumbu ·
                      flex-wrap = anak boleh turun baris ·
                      items-center = rata tengah pada sumbu silang ·
                      gap-1.5 = jarak antar anak 0.375rem -->
-          <!-- <span> rounded = sudut 0.25rem · bg-neutral-100 = latar abu-abu muda ·
+                            <!-- <span> rounded = sudut 0.25rem · bg-neutral-100 = latar abu-abu muda ·
                       px-1.5 = padding kiri-kanan 0.375rem ·
                       py-0.5 = padding atas-bawah 0.125rem ·
                       text-xs = ukuran huruf 0.75rem · font-medium = ketebalan 500 ·
                       text-neutral-600 = teks abu-abu agak gelap -->
-          <!-- <span> text-xs = ukuran huruf 0.75rem ·
+                            <!-- <span> text-xs = ukuran huruf 0.75rem ·
                       text-neutral-400 = teks abu-abu muda -->
-          <!-- <span> mt-0.5 = margin atas 0.125rem ·
+                            <!-- <span> mt-0.5 = margin atas 0.125rem ·
                       shrink-0 = jangan pernah menyusut saat ruang sempit ·
                       text-base = ukuran huruf 1rem ·
                       text-neutral-300 = teks abu-abu sangat muda ·
                       transition = animasi halus saat properti berubah ·
                       group-hover/task:text-neutral-500 = grup disorot kursor → tombol ⋯ jadi lebih gelap -->
-          <div class="min-w-0 flex-1"><p class="text-sm font-medium leading-snug text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through">Catatan rapat harian ke Notion</p><div class="mt-1.5 flex flex-wrap items-center gap-1.5"><span class="rounded bg-neutral-100 px-1.5 py-0.5 text-xs font-medium text-neutral-600">Tim</span><span class="text-xs text-neutral-400">· 09.15</span></div></div><span class="mt-0.5 shrink-0 text-base text-neutral-300 transition group-hover/task:text-neutral-500">⋯</span></label></li>
-        <!-- TUGAS: judul panjang, membuktikan min-w-0 + line-clamp -->
-        <!-- <label> group/task = beri nama grup 'task' agar beberapa grup bisa hidup berdampingan ·
+                            <div class="min-w-0 flex-1">
+                                <p
+                                    class="text-sm font-medium leading-snug text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through"
+                                >
+                                    Catatan rapat harian ke Notion
+                                </p>
+                                <div
+                                    class="mt-1.5 flex flex-wrap items-center gap-1.5"
+                                >
+                                    <span
+                                        class="rounded bg-neutral-100 px-1.5 py-0.5 text-xs font-medium text-neutral-600"
+                                        >Tim</span
+                                    ><span class="text-xs text-neutral-400"
+                                        >· 09.15</span
+                                    >
+                                </div>
+                            </div>
+                            <span
+                                class="mt-0.5 shrink-0 text-base text-neutral-300 transition group-hover/task:text-neutral-500"
+                                >⋯</span
+                            ></label
+                        >
+                    </li>
+                    <!-- TUGAS: judul panjang, membuktikan min-w-0 + line-clamp -->
+                    <!-- <label> group/task = beri nama grup 'task' agar beberapa grup bisa hidup berdampingan ·
                      flex = display:flex → anak sejajar satu sumbu ·
                      cursor-pointer = kursor berubah jadi tangan ·
                      items-start = rata awal (atas) pada sumbu silang ·
@@ -239,10 +325,13 @@
                      py-3.5 = padding atas-bawah 0.875rem ·
                      transition = animasi halus saat properti berubah ·
                      hover:bg-stone-50 = saat disorot: latar abu-hangat -->
-        <li><label class="group/task flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-stone-50">
-          <!-- <input> peer = tandai input ini sebagai kembar → saudaranya bisa bereaksi ·
+                    <li>
+                        <label
+                            class="group/task flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-stone-50"
+                        >
+                            <!-- <input> peer = tandai input ini sebagai kembar → saudaranya bisa bereaksi ·
                        sr-only = sembunyikan visual, tetap terbaca pembaca layar -->
-          <!-- <span> mt-0.5 = margin atas 0.125rem · grid = display:grid ·
+                            <!-- <span> mt-0.5 = margin atas 0.125rem · grid = display:grid ·
                       size-5 = sisi 1.25rem (lebar = tinggi) ·
                       shrink-0 = jangan pernah menyusut saat ruang sempit ·
                       place-items-center = isi grid rata tengah dua arah ·
@@ -256,38 +345,65 @@
                       peer-checked:text-white = saat dicentang: tanda ✓ jadi putih ·
                       peer-focus-visible:ring-4 = saat fokus keyboard: cincin 4px ·
                       peer-focus-visible:ring-emerald-500/30 = warna cincin fokus hijau 30% -->
-          <input type="checkbox" class="peer sr-only" /><span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-neutral-300 text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/30">✓</span>
-          <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
+                            <input type="checkbox" class="peer sr-only" /><span
+                                class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-neutral-300 text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/30"
+                                >✓</span
+                            >
+                            <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
                      flex-1 = ambil seluruh sisa ruang -->
-          <!-- <p> line-clamp-2 = potong maksimal dua baris + elipsis ·
+                            <!-- <p> line-clamp-2 = potong maksimal dua baris + elipsis ·
                    text-sm = ukuran huruf 0.875rem · font-medium = ketebalan 500 ·
                    leading-snug = jarak baris rapat (1.375) ·
                    text-neutral-900 = teks hampir hitam ·
                    transition = animasi halus saat properti berubah ·
                    group-has-checked/task:text-neutral-400 = grup berisi input tercentang → judul jadi abu-abu ·
                    group-has-checked/task:line-through = grup berisi input tercentang → judul dicoret -->
-          <!-- <div> mt-1.5 = margin atas 0.375rem ·
+                            <!-- <div> mt-1.5 = margin atas 0.375rem ·
                      flex = display:flex → anak sejajar satu sumbu ·
                      flex-wrap = anak boleh turun baris ·
                      items-center = rata tengah pada sumbu silang ·
                      gap-1.5 = jarak antar anak 0.375rem -->
-          <!-- <span> rounded = sudut 0.25rem · bg-amber-50 = latar kuning sangat muda ·
+                            <!-- <span> rounded = sudut 0.25rem · bg-amber-50 = latar kuning sangat muda ·
                       px-1.5 = padding kiri-kanan 0.375rem ·
                       py-0.5 = padding atas-bawah 0.125rem ·
                       text-xs = ukuran huruf 0.75rem · font-medium = ketebalan 500 ·
                       text-amber-700 = teks kuning tua -->
-          <!-- <span> text-xs = ukuran huruf 0.75rem ·
+                            <!-- <span> text-xs = ukuran huruf 0.75rem ·
                       text-neutral-400 = teks abu-abu muda -->
-          <!-- <span> mt-0.5 = margin atas 0.125rem ·
+                            <!-- <span> mt-0.5 = margin atas 0.125rem ·
                       shrink-0 = jangan pernah menyusut saat ruang sempit ·
                       text-base = ukuran huruf 1rem ·
                       text-neutral-300 = teks abu-abu sangat muda ·
                       transition = animasi halus saat properti berubah ·
                       group-hover/task:text-neutral-500 = grup disorot kursor → tombol ⋯ jadi lebih gelap -->
-          <div class="min-w-0 flex-1"><p class="line-clamp-2 text-sm font-medium leading-snug text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through">Susun dek angka kuartalan dan kirim draf pertamanya ke tim keuangan untuk dikomentari sebelum Jumat</p><div class="mt-1.5 flex flex-wrap items-center gap-1.5"><span class="rounded bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-700">Nanti</span><span class="text-xs text-neutral-400">· Jum</span></div></div><span class="mt-0.5 shrink-0 text-base text-neutral-300 transition group-hover/task:text-neutral-500">⋯</span></label></li>
-      </ul>
-      <!-- baris tambah langsung: satu item daftar yang berupa tombol -->
-      <!-- <button> flex = display:flex → anak sejajar satu sumbu ·
+                            <div class="min-w-0 flex-1">
+                                <p
+                                    class="line-clamp-2 text-sm font-medium leading-snug text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through"
+                                >
+                                    Susun dek angka kuartalan dan kirim draf
+                                    pertamanya ke tim keuangan untuk dikomentari
+                                    sebelum Jumat
+                                </p>
+                                <div
+                                    class="mt-1.5 flex flex-wrap items-center gap-1.5"
+                                >
+                                    <span
+                                        class="rounded bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-700"
+                                        >Nanti</span
+                                    ><span class="text-xs text-neutral-400"
+                                        >· Jum</span
+                                    >
+                                </div>
+                            </div>
+                            <span
+                                class="mt-0.5 shrink-0 text-base text-neutral-300 transition group-hover/task:text-neutral-500"
+                                >⋯</span
+                            ></label
+                        >
+                    </li>
+                </ul>
+                <!-- baris tambah langsung: satu item daftar yang berupa tombol -->
+                <!-- <button> flex = display:flex → anak sejajar satu sumbu ·
                     w-full = lebar 100% induk ·
                     items-center = rata tengah pada sumbu silang ·
                     gap-3 = jarak antar anak 0.75rem · border-t = garis tepi atas saja ·
@@ -298,38 +414,58 @@
                     transition = animasi halus saat properti berubah ·
                     hover:bg-stone-50 = saat disorot: latar abu-hangat ·
                     hover:text-neutral-700 = saat disorot: teks jadi abu gelap -->
-      <!-- <span> grid = display:grid · size-5 = sisi 1.25rem (lebar = tinggi) ·
+                <!-- <span> grid = display:grid · size-5 = sisi 1.25rem (lebar = tinggi) ·
                   shrink-0 = jangan pernah menyusut saat ruang sempit ·
                   place-items-center = isi grid rata tengah dua arah ·
                   rounded-md = sudut 0.375rem · border-2 = garis tepi 2px ·
                   border-dashed = gaya garis putus-putus ·
                   border-neutral-300 = warna garis abu-abu sedang ·
                   text-xs = ukuran huruf 0.75rem -->
-      <button class="flex w-full items-center gap-3 border-t border-neutral-100 px-4 py-3.5 text-left text-sm font-medium text-neutral-400 transition hover:bg-stone-50 hover:text-neutral-700"><span class="grid size-5 shrink-0 place-items-center rounded-md border-2 border-dashed border-neutral-300 text-xs">+</span>Tambah tugas</button>
-    </section>
+                <button
+                    class="flex w-full items-center gap-3 border-t border-neutral-100 px-4 py-3.5 text-left text-sm font-medium text-neutral-400 transition hover:bg-stone-50 hover:text-neutral-700"
+                >
+                    <span
+                        class="grid size-5 shrink-0 place-items-center rounded-md border-2 border-dashed border-neutral-300 text-xs"
+                        >+</span
+                    >Tambah tugas
+                </button>
+            </section>
 
-    <!-- ================= BAGIAN TERLAMBAT =================
+            <!-- ================= BAGIAN TERLAMBAT =================
          Memperlihatkan aksen berbeda per bagian, bukan per item. -->
-    <!-- <section> mt-5 = margin atas 1.25rem -->
-    <section class="mt-5">
-      <!-- <div> mb-2 = margin bawah 0.5rem ·
+            <!-- <section> mt-5 = margin atas 1.25rem -->
+            <section class="mt-5">
+                <!-- <div> mb-2 = margin bawah 0.5rem ·
                  flex = display:flex → anak sejajar satu sumbu ·
                  items-center = rata tengah pada sumbu silang ·
                  justify-between = dorong anak ke dua ujung ·
                  px-1 = padding kiri-kanan 0.25rem -->
-      <!-- <h2> text-xs = ukuran huruf 0.75rem · font-semibold = ketebalan 600 ·
+                <!-- <h2> text-xs = ukuran huruf 0.75rem · font-semibold = ketebalan 600 ·
                 uppercase = huruf besar semua · tracking-wider = renggangkan antarhuruf ·
                 text-red-600 = teks merah -->
-      <!-- <button> text-xs = ukuran huruf 0.75rem · font-medium = ketebalan 500 ·
+                <!-- <button> text-xs = ukuran huruf 0.75rem · font-medium = ketebalan 500 ·
                     text-neutral-400 = teks abu-abu muda ·
                     transition = animasi halus saat properti berubah ·
                     hover:text-neutral-700 = saat disorot: teks jadi abu gelap -->
-      <div class="mb-2 flex items-center justify-between px-1"><h2 class="text-xs font-semibold uppercase tracking-wider text-red-600">Terlambat</h2><button class="text-xs font-medium text-neutral-400 transition hover:text-neutral-700">Jadwalkan ulang semua</button></div>
-      <!-- <ul> overflow-hidden = potong isi yang meluber · rounded-2xl = sudut 1rem ·
+                <div class="mb-2 flex items-center justify-between px-1">
+                    <h2
+                        class="text-xs font-semibold uppercase tracking-wider text-red-600"
+                    >
+                        Terlambat
+                    </h2>
+                    <button
+                        class="text-xs font-medium text-neutral-400 transition hover:text-neutral-700"
+                    >
+                        Jadwalkan ulang semua
+                    </button>
+                </div>
+                <!-- <ul> overflow-hidden = potong isi yang meluber · rounded-2xl = sudut 1rem ·
                 border = garis tepi 1px · border-red-200 = warna garis merah muda ·
                 bg-red-50 = latar merah sangat muda -->
-      <ul class="overflow-hidden rounded-2xl border border-red-200 bg-red-50">
-        <!-- <label> group/task = beri nama grup 'task' agar beberapa grup bisa hidup berdampingan ·
+                <ul
+                    class="overflow-hidden rounded-2xl border border-red-200 bg-red-50"
+                >
+                    <!-- <label> group/task = beri nama grup 'task' agar beberapa grup bisa hidup berdampingan ·
                      flex = display:flex → anak sejajar satu sumbu ·
                      cursor-pointer = kursor berubah jadi tangan ·
                      items-start = rata awal (atas) pada sumbu silang ·
@@ -337,10 +473,13 @@
                      py-3.5 = padding atas-bawah 0.875rem ·
                      transition = animasi halus saat properti berubah ·
                      hover:bg-red-100 = saat disorot: latar merah muda tua -->
-        <li><label class="group/task flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-red-100">
-          <!-- <input> peer = tandai input ini sebagai kembar → saudaranya bisa bereaksi ·
+                    <li>
+                        <label
+                            class="group/task flex cursor-pointer items-start gap-3 px-4 py-3.5 transition hover:bg-red-100"
+                        >
+                            <!-- <input> peer = tandai input ini sebagai kembar → saudaranya bisa bereaksi ·
                        sr-only = sembunyikan visual, tetap terbaca pembaca layar -->
-          <!-- <span> mt-0.5 = margin atas 0.125rem · grid = display:grid ·
+                            <!-- <span> mt-0.5 = margin atas 0.125rem · grid = display:grid ·
                       size-5 = sisi 1.25rem (lebar = tinggi) ·
                       shrink-0 = jangan pernah menyusut saat ruang sempit ·
                       place-items-center = isi grid rata tengah dua arah ·
@@ -352,32 +491,57 @@
                       peer-checked:border-emerald-600 = saat dicentang: garis tepi jadi hijau ·
                       peer-checked:bg-emerald-600 = saat dicentang: latar kotak jadi hijau ·
                       peer-checked:text-white = saat dicentang: tanda ✓ jadi putih -->
-          <input type="checkbox" class="peer sr-only" /><span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-red-300 bg-white text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white">✓</span>
-          <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
+                            <input type="checkbox" class="peer sr-only" /><span
+                                class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 border-red-300 bg-white text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white"
+                                >✓</span
+                            >
+                            <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
                      flex-1 = ambil seluruh sisa ruang -->
-          <!-- <p> text-sm = ukuran huruf 0.875rem · font-medium = ketebalan 500 ·
+                            <!-- <p> text-sm = ukuran huruf 0.875rem · font-medium = ketebalan 500 ·
                    text-neutral-900 = teks hampir hitam ·
                    transition = animasi halus saat properti berubah ·
                    group-has-checked/task:text-neutral-400 = grup berisi input tercentang → judul jadi abu-abu ·
                    group-has-checked/task:line-through = grup berisi input tercentang → judul dicoret -->
-          <!-- <p> mt-1 = margin atas 0.25rem · text-xs = ukuran huruf 0.75rem ·
+                            <!-- <p> mt-1 = margin atas 0.25rem · text-xs = ukuran huruf 0.75rem ·
                    text-red-700 = teks merah tua -->
-          <div class="min-w-0 flex-1"><p class="text-sm font-medium text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through">Perpanjang domain sebelum kedaluwarsa</p><p class="mt-1 text-xs text-red-700">Terlambat 2 hari</p></div></label></li>
-      </ul>
-    </section>
+                            <div class="min-w-0 flex-1">
+                                <p
+                                    class="text-sm font-medium text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through"
+                                >
+                                    Perpanjang domain sebelum kedaluwarsa
+                                </p>
+                                <p class="mt-1 text-xs text-red-700">
+                                    Terlambat 2 hari
+                                </p>
+                            </div></label
+                        >
+                    </li>
+                </ul>
+            </section>
 
-    <!-- ================= FOOTER ================= -->
-    <!-- <footer> flex = display:flex → anak sejajar satu sumbu ·
+            <!-- ================= FOOTER ================= -->
+            <!-- <footer> flex = display:flex → anak sejajar satu sumbu ·
                   items-center = rata tengah pada sumbu silang ·
                   justify-between = dorong anak ke dua ujung · gap-4 = jarak antar anak 1rem ·
                   py-6 = padding atas-bawah 1.5rem · text-sm = ukuran huruf 0.875rem -->
-    <!-- <p> text-neutral-500 = teks abu-abu sedang -->
-    <!-- <span> font-semibold = ketebalan 600 · text-neutral-900 = teks hampir hitam -->
-    <!-- <button> font-medium = ketebalan 500 · text-neutral-400 = teks abu-abu muda ·
+            <!-- <p> text-neutral-500 = teks abu-abu sedang -->
+            <!-- <span> font-semibold = ketebalan 600 · text-neutral-900 = teks hampir hitam -->
+            <!-- <button> font-medium = ketebalan 500 · text-neutral-400 = teks abu-abu muda ·
                   transition = animasi halus saat properti berubah ·
                   hover:text-red-600 = saat disorot: teks jadi merah -->
-    <footer class="flex items-center justify-between gap-4 py-6 text-sm"><p class="text-neutral-500"><span class="font-semibold text-neutral-900">5</span> tersisa</p><button class="font-medium text-neutral-400 transition hover:text-red-600">Hapus yang selesai</button></footer>
-
-  </div>
-</body>
+            <footer
+                class="flex items-center justify-between gap-4 py-6 text-sm"
+            >
+                <p class="text-neutral-500">
+                    <span class="font-semibold text-neutral-900">5</span>
+                    tersisa
+                </p>
+                <button
+                    class="font-medium text-neutral-400 transition hover:text-red-600"
+                >
+                    Hapus yang selesai
+                </button>
+            </footer>
+        </div>
+    </body>
 </html>

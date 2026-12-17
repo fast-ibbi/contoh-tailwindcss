@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="id">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>21 · Pencatat Pengeluaran</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-</head>
-<!--
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>21 · Pencatat Pengeluaran</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+    <!--
   PROYEK 21 — PENCATAT PENGELUARAN
   Konsep: satu angka adalah bintangnya — sisanya pendukung baginya
             · bilah anggaran dari utility lebar pecahan (w-3/5, tanpa atribut style)
@@ -24,32 +24,41 @@
   Satu interaksi yang BENAR-BENAR nyata ada di bawah: checkbox per baris,
   `peer-checked` mewarnai kotaknya, `group-has-checked` menjangkau turun ke teksnya.
 -->
-<!-- <body> min-h-dvh = tinggi minimum setinggi layar dinamis ·
+    <!-- <body> min-h-dvh = tinggi minimum setinggi layar dinamis ·
             bg-stone-100 = latar halaman abu-hangat · text-neutral-900 = teks hampir hitam ·
             antialiased = haluskan tepi huruf · sm:py-10 = ≥640px: padding vertikal 2.5rem -->
-<body class="min-h-dvh bg-stone-100 text-neutral-900 antialiased sm:py-10">
-  <!-- <div> mx-auto = margin kiri-kanan auto → blok ke tengah · w-full = lebar 100% induk ·
+    <body class="min-h-dvh bg-stone-100 text-neutral-900 antialiased sm:py-10">
+        <!-- <div> mx-auto = margin kiri-kanan auto → blok ke tengah · w-full = lebar 100% induk ·
              max-w-2xl = lebar maksimum 42rem · px-4 = padding kiri-kanan 1rem ·
              sm:px-6 = ≥640px: padding horizontal 1.5rem -->
-  <div class="mx-auto w-full max-w-2xl px-4 sm:px-6">
-    <!-- ================= HEADER ================= -->
-    <!-- <header> pt-8 = padding atas 2rem · sm:pt-0 = ≥640px: hapus padding atas -->
-    <header class="pt-8 sm:pt-0">
-      <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
+        <div class="mx-auto w-full max-w-2xl px-4 sm:px-6">
+            <!-- ================= HEADER ================= -->
+            <!-- <header> pt-8 = padding atas 2rem · sm:pt-0 = ≥640px: hapus padding atas -->
+            <header class="pt-8 sm:pt-0">
+                <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
                  items-start = rata awal (atas) pada sumbu silang ·
                  justify-between = dorong anak ke dua ujung ·
                  gap-4 = jarak antar anak 1rem -->
-      <div class="flex items-start justify-between gap-4">
-        <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja -->
-        <!-- <p> text-sm = ukuran huruf 0.875rem · font-medium = ketebalan 500 ·
+                <div class="flex items-start justify-between gap-4">
+                    <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja -->
+                    <!-- <p> text-sm = ukuran huruf 0.875rem · font-medium = ketebalan 500 ·
                  text-indigo-700 = teks indigo tua -->
-        <!-- <h1> mt-1 = margin atas 0.25rem · text-2xl = ukuran huruf 1.5rem ·
+                    <!-- <h1> mt-1 = margin atas 0.25rem · text-2xl = ukuran huruf 1.5rem ·
                   font-bold = ketebalan 700 · tracking-tight = rapatkan antarhuruf ·
                   text-balance = seimbangkan panjang tiap baris ·
                   sm:text-3xl = ≥640px: huruf 1.875rem -->
-        <div class="min-w-0"><p class="text-sm font-medium text-indigo-700">Maret 2025 · 9 catatan</p><h1 class="mt-1 text-2xl font-bold tracking-tight text-balance sm:text-3xl">Ke mana uangnya pergi</h1></div>
-        <!-- stepper bulan: dua ketukan, tanpa dropdown yang perlu ditata -->
-        <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
+                    <div class="min-w-0">
+                        <p class="text-sm font-medium text-indigo-700">
+                            Maret 2025 · 9 catatan
+                        </p>
+                        <h1
+                            class="mt-1 text-2xl font-bold tracking-tight text-balance sm:text-3xl"
+                        >
+                            Ke mana uangnya pergi
+                        </h1>
+                    </div>
+                    <!-- stepper bulan: dua ketukan, tanpa dropdown yang perlu ditata -->
+                    <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
                    shrink-0 = jangan pernah menyusut saat ruang sempit ·
                    items-center = rata tengah pada sumbu silang ·
                    gap-1 = jarak antar anak 0.25rem ·
@@ -57,7 +66,7 @@
                    border = garis tepi 1px ·
                    border-neutral-200 = warna garis abu-abu muda ·
                    bg-white = latar putih · p-1 = padding 0.25rem -->
-        <!-- <button> grid = display:grid · size-7 = sisi 1.75rem (lebar = tinggi) ·
+                    <!-- <button> grid = display:grid · size-7 = sisi 1.75rem (lebar = tinggi) ·
                       place-items-center = isi grid rata tengah dua arah ·
                       rounded-full = sudut membulat penuh (pill/lingkaran) ·
                       text-sm = ukuran huruf 0.875rem ·
@@ -65,7 +74,7 @@
                       transition = animasi halus saat properti berubah ·
                       hover:bg-stone-100 = saat disorot: latar abu-hangat lebih tua ·
                       hover:text-neutral-900 = saat disorot: teks jadi hampir hitam -->
-        <!-- <button> grid = display:grid · size-7 = sisi 1.75rem (lebar = tinggi) ·
+                    <!-- <button> grid = display:grid · size-7 = sisi 1.75rem (lebar = tinggi) ·
                       place-items-center = isi grid rata tengah dua arah ·
                       rounded-full = sudut membulat penuh (pill/lingkaran) ·
                       text-sm = ukuran huruf 0.875rem ·
@@ -73,71 +82,132 @@
                       transition = animasi halus saat properti berubah ·
                       hover:bg-stone-100 = saat disorot: latar abu-hangat lebih tua ·
                       hover:text-neutral-900 = saat disorot: teks jadi hampir hitam -->
-        <div class="flex shrink-0 items-center gap-1 rounded-full border border-neutral-200 bg-white p-1"><button type="button" aria-label="Bulan sebelumnya" class="grid size-7 place-items-center rounded-full text-sm text-neutral-500 transition hover:bg-stone-100 hover:text-neutral-900">❮</button><button type="button" aria-label="Bulan berikutnya" class="grid size-7 place-items-center rounded-full text-sm text-neutral-500 transition hover:bg-stone-100 hover:text-neutral-900">❯</button></div>
-      </div>
-      <!-- ============ SI BINTANG: pengeluaran bulan ini ============
+                    <div
+                        class="flex shrink-0 items-center gap-1 rounded-full border border-neutral-200 bg-white p-1"
+                    >
+                        <button
+                            type="button"
+                            aria-label="Bulan sebelumnya"
+                            class="grid size-7 place-items-center rounded-full text-sm text-neutral-500 transition hover:bg-stone-100 hover:text-neutral-900"
+                        >
+                            ❮</button
+                        ><button
+                            type="button"
+                            aria-label="Bulan berikutnya"
+                            class="grid size-7 place-items-center rounded-full text-sm text-neutral-500 transition hover:bg-stone-100 hover:text-neutral-900"
+                        >
+                            ❯
+                        </button>
+                    </div>
+                </div>
+                <!-- ============ SI BINTANG: pengeluaran bulan ini ============
            Pasangan sejajar baseline: lambang mata uang kecil, angkanya
            tidak. `items-baseline` menjaga keduanya di garis yang sama berapa pun
            besar angkanya. -->
-      <!-- <section> mt-5 = margin atas 1.25rem · rounded-2xl = sudut 1rem ·
+                <!-- <section> mt-5 = margin atas 1.25rem · rounded-2xl = sudut 1rem ·
                      border = garis tepi 1px ·
                      border-neutral-200 = warna garis abu-abu muda ·
                      bg-white = latar putih · p-5 = padding 1.25rem ·
                      shadow-sm = bayangan halus · sm:p-6 = ≥640px: padding 1.5rem -->
-      <section class="mt-5 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm sm:p-6">
-        <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
+                <section
+                    class="mt-5 rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm sm:p-6"
+                >
+                    <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
                    items-end = rata akhir (bawah) pada sumbu silang ·
                    justify-between = dorong anak ke dua ujung ·
                    gap-4 = jarak antar anak 1rem -->
-        <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja -->
-        <!-- <p> text-xs = ukuran huruf 0.75rem · font-semibold = ketebalan 600 ·
+                    <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja -->
+                    <!-- <p> text-xs = ukuran huruf 0.75rem · font-semibold = ketebalan 600 ·
                  uppercase = huruf besar semua · tracking-wider = renggangkan antarhuruf ·
                  text-neutral-500 = teks abu-abu sedang -->
-        <!-- <p> mt-1 = margin atas 0.25rem ·
+                    <!-- <p> mt-1 = margin atas 0.25rem ·
                  flex = display:flex → anak sejajar satu sumbu ·
                  items-baseline = sejajarkan garis dasar huruf ·
                  gap-1.5 = jarak antar anak 0.375rem -->
-        <!-- <span> text-sm = ukuran huruf 0.875rem · font-medium = ketebalan 500 ·
+                    <!-- <span> text-sm = ukuran huruf 0.875rem · font-medium = ketebalan 500 ·
                     text-neutral-400 = teks abu-abu muda -->
-        <!-- <span> text-3xl = ukuran huruf 1.875rem · font-bold = ketebalan 700 ·
+                    <!-- <span> text-3xl = ukuran huruf 1.875rem · font-bold = ketebalan 700 ·
                     tracking-tight = rapatkan antarhuruf ·
                     tabular-nums = digit berlebar sama → kolom angka lurus ·
                     sm:text-4xl = ≥640px: huruf 2.25rem -->
-        <!-- <div> shrink-0 = jangan pernah menyusut saat ruang sempit ·
+                    <!-- <div> shrink-0 = jangan pernah menyusut saat ruang sempit ·
                    text-right = rata kanan -->
-        <!-- <p> text-xs = ukuran huruf 0.75rem · font-semibold = ketebalan 600 ·
+                    <!-- <p> text-xs = ukuran huruf 0.75rem · font-semibold = ketebalan 600 ·
                  uppercase = huruf besar semua · tracking-wider = renggangkan antarhuruf ·
                  text-neutral-500 = teks abu-abu sedang -->
-        <!-- <p> mt-1 = margin atas 0.25rem · text-sm = ukuran huruf 0.875rem ·
+                    <!-- <p> mt-1 = margin atas 0.25rem · text-sm = ukuran huruf 0.875rem ·
                  font-medium = ketebalan 500 ·
                  tabular-nums = digit berlebar sama → kolom angka lurus ·
                  text-neutral-500 = teks abu-abu sedang ·
                  sm:text-base = ≥640px: huruf 1rem -->
-        <div class="flex items-end justify-between gap-4"><div class="min-w-0"><p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Terpakai sejauh ini</p><p class="mt-1 flex items-baseline gap-1.5"><span class="text-sm font-medium text-neutral-400">Rp</span><span class="text-3xl font-bold tracking-tight tabular-nums sm:text-4xl">1.200.000</span></p></div><div class="shrink-0 text-right"><p class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Anggaran</p><p class="mt-1 text-sm font-medium tabular-nums text-neutral-500 sm:text-base">2.000.000</p></div></div>
-        <!-- lintasan dan isian — isiannya utility pecahan, tidak lebih -->
-        <!-- <div> mt-4 = margin atas 1rem · h-2 = tinggi 0.5rem ·
+                    <div class="flex items-end justify-between gap-4">
+                        <div class="min-w-0">
+                            <p
+                                class="text-xs font-semibold uppercase tracking-wider text-neutral-500"
+                            >
+                                Terpakai sejauh ini
+                            </p>
+                            <p class="mt-1 flex items-baseline gap-1.5">
+                                <span
+                                    class="text-sm font-medium text-neutral-400"
+                                    >Rp</span
+                                ><span
+                                    class="text-3xl font-bold tracking-tight tabular-nums sm:text-4xl"
+                                    >1.200.000</span
+                                >
+                            </p>
+                        </div>
+                        <div class="shrink-0 text-right">
+                            <p
+                                class="text-xs font-semibold uppercase tracking-wider text-neutral-500"
+                            >
+                                Anggaran
+                            </p>
+                            <p
+                                class="mt-1 text-sm font-medium tabular-nums text-neutral-500 sm:text-base"
+                            >
+                                2.000.000
+                            </p>
+                        </div>
+                    </div>
+                    <!-- lintasan dan isian — isiannya utility pecahan, tidak lebih -->
+                    <!-- <div> mt-4 = margin atas 1rem · h-2 = tinggi 0.5rem ·
                    w-full = lebar 100% induk · overflow-hidden = potong isi yang meluber ·
                    rounded-full = sudut membulat penuh (pill/lingkaran) ·
                    bg-neutral-200 = latar abu-abu (lintasan) -->
-        <!-- <div> h-full = tinggi 100% induk · w-3/5 = lebar tiga per lima (60%) ·
+                    <!-- <div> h-full = tinggi 100% induk · w-3/5 = lebar tiga per lima (60%) ·
                    rounded-full = sudut membulat penuh (pill/lingkaran) ·
                    bg-indigo-600 = latar indigo -->
-        <div class="mt-4 h-2 w-full overflow-hidden rounded-full bg-neutral-200"><div class="h-full w-3/5 rounded-full bg-indigo-600"></div></div>
-        <!-- <div> mt-2 = margin atas 0.5rem ·
+                    <div
+                        class="mt-4 h-2 w-full overflow-hidden rounded-full bg-neutral-200"
+                    >
+                        <div
+                            class="h-full w-3/5 rounded-full bg-indigo-600"
+                        ></div>
+                    </div>
+                    <!-- <div> mt-2 = margin atas 0.5rem ·
                    flex = display:flex → anak sejajar satu sumbu ·
                    items-center = rata tengah pada sumbu silang ·
                    justify-between = dorong anak ke dua ujung ·
                    gap-3 = jarak antar anak 0.75rem · text-xs = ukuran huruf 0.75rem -->
-        <!-- <span> font-medium = ketebalan 500 ·
+                    <!-- <span> font-medium = ketebalan 500 ·
                     text-neutral-600 = teks abu-abu agak gelap -->
-        <!-- <span> text-neutral-500 = teks abu-abu sedang -->
-        <div class="mt-2 flex items-center justify-between gap-3 text-xs"><span class="font-medium text-neutral-600">60% terpakai</span><span class="text-neutral-500">Sisa Rp 800.000 · 19 hari</span></div>
-      </section>
-    </header>
-    <!-- ================= FORMULIR TAMBAH =================
+                    <!-- <span> text-neutral-500 = teks abu-abu sedang -->
+                    <div
+                        class="mt-2 flex items-center justify-between gap-3 text-xs"
+                    >
+                        <span class="font-medium text-neutral-600"
+                            >60% terpakai</span
+                        ><span class="text-neutral-500"
+                            >Sisa Rp 800.000 · 19 hari</span
+                        >
+                    </div>
+                </section>
+            </header>
+            <!-- ================= FORMULIR TAMBAH =================
          Ponsel: tiga baris bertumpuk. sm: satu baris, dan deskripsi mendapat
          `flex-1` yang tidak dilepas tiga lainnya. -->
-    <!-- <form> mt-6 = margin atas 1.5rem · rounded-2xl = sudut 1rem ·
+            <!-- <form> mt-6 = margin atas 1.5rem · rounded-2xl = sudut 1rem ·
                 border = garis tepi 1px · border-neutral-200 = warna garis abu-abu muda ·
                 bg-white = latar putih · p-3 = padding 0.75rem · shadow-sm = bayangan halus ·
                 transition = animasi halus saat properti berubah ·
@@ -145,38 +215,50 @@
                 focus-within:ring-4 = anak mana pun fokus: cincin 4px di sekeliling kolom ·
                 focus-within:ring-indigo-500/10 = cincin fokus indigo 10% (sangat tipis) ·
                 sm:p-4 = ≥640px: padding 1rem -->
-    <form class="mt-6 rounded-2xl border border-neutral-200 bg-white p-3 shadow-sm transition focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/10 sm:p-4">
-      <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
+            <form
+                class="mt-6 rounded-2xl border border-neutral-200 bg-white p-3 shadow-sm transition focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/10 sm:p-4"
+            >
+                <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
                  flex-col = arah anak menurun (kolom) · gap-2 = jarak antar anak 0.5rem ·
                  sm:flex-row = ≥640px: arah anak mendatar ·
                  sm:items-center = ≥640px: rata tengah sumbu silang -->
-      <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+                    <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
                    min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
                    flex-1 = ambil seluruh sisa ruang ·
                    items-center = rata tengah pada sumbu silang ·
                    gap-2 = jarak antar anak 0.5rem -->
-        <!-- <span> pl-1 = padding kiri 0.25rem · text-lg = ukuran huruf 1.125rem ·
+                    <!-- <span> pl-1 = padding kiri 0.25rem · text-lg = ukuran huruf 1.125rem ·
                     text-neutral-400 = teks abu-abu muda -->
-        <!-- <label> sr-only = sembunyikan visual, tetap terbaca pembaca layar -->
-        <!-- <input> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
+                    <!-- <label> sr-only = sembunyikan visual, tetap terbaca pembaca layar -->
+                    <!-- <input> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
                      flex-1 = ambil seluruh sisa ruang ·
                      bg-transparent = latar tembus pandang ·
                      py-2 = padding atas-bawah 0.5rem · text-sm = ukuran huruf 0.875rem ·
                      outline-none = buang garis fokus bawaan ·
                      placeholder:text-neutral-400 = teks placeholder abu-abu muda ·
                      sm:text-base = ≥640px: huruf 1rem -->
-        <div class="flex min-w-0 flex-1 items-center gap-2"><span class="pl-1 text-lg text-neutral-400">+</span><label for="desc" class="sr-only">Untuk apa pengeluaranmu</label><input id="desc" type="text" placeholder="Untuk apa pengeluaranmu?" class="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-neutral-400 sm:text-base" /></div>
-        <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
+                    <div class="flex min-w-0 flex-1 items-center gap-2">
+                        <span class="pl-1 text-lg text-neutral-400">+</span
+                        ><label for="desc" class="sr-only"
+                            >Untuk apa pengeluaranmu</label
+                        ><input
+                            id="desc"
+                            type="text"
+                            placeholder="Untuk apa pengeluaranmu?"
+                            class="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-neutral-400 sm:text-base"
+                        />
+                    </div>
+                    <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
                    items-center = rata tengah pada sumbu silang ·
                    gap-2 = jarak antar anak 0.5rem -->
-        <div class="flex items-center gap-2">
-          <!-- <div> relative = jadi acuan posisi anak yang absolute ·
+                    <div class="flex items-center gap-2">
+                        <!-- <div> relative = jadi acuan posisi anak yang absolute ·
                      min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
                      flex-1 = ambil seluruh sisa ruang ·
                      sm:flex-none = ≥640px: jangan melar maupun menyusut -->
-          <!-- <label> sr-only = sembunyikan visual, tetap terbaca pembaca layar -->
-          <!-- <select> w-full = lebar 100% induk ·
+                        <!-- <label> sr-only = sembunyikan visual, tetap terbaca pembaca layar -->
+                        <!-- <select> w-full = lebar 100% induk ·
                         appearance-none = buang gaya bawaan browser (select) ·
                         rounded-xl = sudut 0.75rem · border = garis tepi 1px ·
                         border-neutral-200 = warna garis abu-abu muda ·
@@ -188,25 +270,39 @@
                         transition = animasi halus saat properti berubah ·
                         focus:border-indigo-500 = saat fokus: garis tepi indigo ·
                         sm:w-32 = ≥640px: lebar tetap 8rem -->
-          <!-- <span> pointer-events-none = lewati klik, murni hiasan ·
+                        <!-- <span> pointer-events-none = lewati klik, murni hiasan ·
                       absolute = lepas dari alur normal, dipatok ke induk relative ·
                       right-2.5 = jarak kanan 0.625rem · top-1/2 = geser 50% dari atas ·
                       -translate-y-1/2 = naik setengah tinggi sendiri → benar-benar di tengah ·
                       text-xs = ukuran huruf 0.75rem ·
                       text-neutral-400 = teks abu-abu muda -->
-          <div class="relative min-w-0 flex-1 sm:flex-none"><label for="cat" class="sr-only">Kategori</label><select id="cat" class="w-full appearance-none rounded-xl border border-neutral-200 bg-white py-2 pl-3 pr-8 text-sm font-medium text-neutral-700 outline-none transition focus:border-indigo-500 sm:w-32"><option>Makan</option><option>Transport</option><option>Tagihan</option><option>Hiburan</option></select><span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-neutral-400">▾</span></div>
-          <!-- <div> relative = jadi acuan posisi anak yang absolute ·
+                        <div class="relative min-w-0 flex-1 sm:flex-none">
+                            <label for="cat" class="sr-only">Kategori</label
+                            ><select
+                                id="cat"
+                                class="w-full appearance-none rounded-xl border border-neutral-200 bg-white py-2 pl-3 pr-8 text-sm font-medium text-neutral-700 outline-none transition focus:border-indigo-500 sm:w-32"
+                            >
+                                <option>Makan</option>
+                                <option>Transport</option>
+                                <option>Tagihan</option>
+                                <option>Hiburan</option></select
+                            ><span
+                                class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-neutral-400"
+                                >▾</span
+                            >
+                        </div>
+                        <!-- <div> relative = jadi acuan posisi anak yang absolute ·
                      min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
                      flex-1 = ambil seluruh sisa ruang ·
                      sm:flex-none = ≥640px: jangan melar maupun menyusut -->
-          <!-- <label> sr-only = sembunyikan visual, tetap terbaca pembaca layar -->
-          <!-- <span> pointer-events-none = lewati klik, murni hiasan ·
+                        <!-- <label> sr-only = sembunyikan visual, tetap terbaca pembaca layar -->
+                        <!-- <span> pointer-events-none = lewati klik, murni hiasan ·
                       absolute = lepas dari alur normal, dipatok ke induk relative ·
                       left-2.5 = jarak kiri 0.625rem · top-1/2 = geser 50% dari atas ·
                       -translate-y-1/2 = naik setengah tinggi sendiri → benar-benar di tengah ·
                       text-xs = ukuran huruf 0.75rem · font-medium = ketebalan 500 ·
                       text-neutral-400 = teks abu-abu muda -->
-          <!-- <input> w-full = lebar 100% induk · rounded-xl = sudut 0.75rem ·
+                        <!-- <input> w-full = lebar 100% induk · rounded-xl = sudut 0.75rem ·
                        border = garis tepi 1px ·
                        border-neutral-200 = warna garis abu-abu muda ·
                        bg-white = latar putih · py-2 = padding atas-bawah 0.5rem ·
@@ -218,7 +314,7 @@
                        placeholder:text-neutral-400 = teks placeholder abu-abu muda ·
                        focus:border-indigo-500 = saat fokus: garis tepi indigo ·
                        sm:w-28 = ≥640px: lebar tetap 7rem -->
-          <!-- <button> shrink-0 = jangan pernah menyusut saat ruang sempit ·
+                        <!-- <button> shrink-0 = jangan pernah menyusut saat ruang sempit ·
                         rounded-xl = sudut 0.75rem · bg-indigo-600 = latar indigo ·
                         px-4 = padding kiri-kanan 1rem ·
                         py-2 = padding atas-bawah 0.5rem ·
@@ -226,29 +322,53 @@
                         font-semibold = ketebalan 600 · text-white = teks putih ·
                         transition = animasi halus saat properti berubah ·
                         hover:bg-indigo-500 = saat disorot: tombol indigo lebih terang -->
-          <div class="relative min-w-0 flex-1 sm:flex-none"><label for="amount" class="sr-only">Jumlah</label><span class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-neutral-400">Rp</span><input id="amount" inputmode="numeric" placeholder="0" class="w-full rounded-xl border border-neutral-200 bg-white py-2 pl-8 pr-2 text-right text-sm tabular-nums outline-none transition placeholder:text-neutral-400 focus:border-indigo-500 sm:w-28" /></div><button type="button" class="shrink-0 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500">Tambah</button></div>
-      </div>
-    </form>
-    <!-- ================= FILTER =================
+                        <div class="relative min-w-0 flex-1 sm:flex-none">
+                            <label for="amount" class="sr-only">Jumlah</label
+                            ><span
+                                class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-neutral-400"
+                                >Rp</span
+                            ><input
+                                id="amount"
+                                inputmode="numeric"
+                                placeholder="0"
+                                class="w-full rounded-xl border border-neutral-200 bg-white py-2 pl-8 pr-2 text-right text-sm tabular-nums outline-none transition placeholder:text-neutral-400 focus:border-indigo-500 sm:w-28"
+                            />
+                        </div>
+                        <button
+                            type="button"
+                            class="shrink-0 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500"
+                        >
+                            Tambah
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <!-- ================= FILTER =================
          Rail dengan snap di ponsel, baris biasa mulai sm. Pil aktif melepas
          border-nya dan jadi gelap — status terpilih termurah yang mungkin.
          Ini tautan, jadi hanya *terlihat* seperti filter. Kalau disambungkan,
          mereka jadi perkabelan radio + :has(), yaitu proyek berikutnya. -->
-    <!-- <nav> mt-5 = margin atas 1.25rem · flex = display:flex → anak sejajar satu sumbu ·
+            <!-- <nav> mt-5 = margin atas 1.25rem · flex = display:flex → anak sejajar satu sumbu ·
                gap-1.5 = jarak antar anak 0.375rem ·
                overflow-x-auto = gulir mendatar bila isi lebih lebar ·
                px-1 = padding kiri-kanan 0.25rem · pb-1 = padding bawah 0.25rem ·
                -mx-1 = margin negatif → menembus padding induk -->
-    <nav class="mt-5 flex gap-1.5 overflow-x-auto px-1 pb-1 -mx-1">
-      <!-- <a> shrink-0 = jangan pernah menyusut saat ruang sempit ·
+            <nav class="mt-5 flex gap-1.5 overflow-x-auto px-1 pb-1 -mx-1">
+                <!-- <a> shrink-0 = jangan pernah menyusut saat ruang sempit ·
                rounded-full = sudut membulat penuh (pill/lingkaran) ·
                bg-neutral-900 = latar hampir hitam · px-3.5 = padding kiri-kanan 0.875rem ·
                py-1.5 = padding atas-bawah 0.375rem · text-sm = ukuran huruf 0.875rem ·
                font-medium = ketebalan 500 · text-white = teks putih -->
-      <!-- <span> ml-1 = margin kiri 0.25rem · text-xs = ukuran huruf 0.75rem ·
+                <!-- <span> ml-1 = margin kiri 0.25rem · text-xs = ukuran huruf 0.75rem ·
                   text-neutral-400 = teks abu-abu muda -->
-      <a href="#" aria-current="page" class="shrink-0 rounded-full bg-neutral-900 px-3.5 py-1.5 text-sm font-medium text-white">Semua <span class="ml-1 text-xs text-neutral-400">9</span></a>
-      <!-- <a> shrink-0 = jangan pernah menyusut saat ruang sempit ·
+                <a
+                    href="#"
+                    aria-current="page"
+                    class="shrink-0 rounded-full bg-neutral-900 px-3.5 py-1.5 text-sm font-medium text-white"
+                    >Semua
+                    <span class="ml-1 text-xs text-neutral-400">9</span></a
+                >
+                <!-- <a> shrink-0 = jangan pernah menyusut saat ruang sempit ·
                rounded-full = sudut membulat penuh (pill/lingkaran) ·
                border = garis tepi 1px · border-neutral-200 = warna garis abu-abu muda ·
                bg-white = latar putih · px-3.5 = padding kiri-kanan 0.875rem ·
@@ -256,10 +376,15 @@
                font-medium = ketebalan 500 · text-neutral-600 = teks abu-abu agak gelap ·
                transition = animasi halus saat properti berubah ·
                hover:bg-neutral-50 = saat disorot: latar abu muda -->
-      <!-- <span> ml-1 = margin kiri 0.25rem · text-xs = ukuran huruf 0.75rem ·
+                <!-- <span> ml-1 = margin kiri 0.25rem · text-xs = ukuran huruf 0.75rem ·
                   text-neutral-400 = teks abu-abu muda -->
-      <a href="#" class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50">Makan <span class="ml-1 text-xs text-neutral-400">3</span></a>
-      <!-- <a> shrink-0 = jangan pernah menyusut saat ruang sempit ·
+                <a
+                    href="#"
+                    class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50"
+                    >Makan
+                    <span class="ml-1 text-xs text-neutral-400">3</span></a
+                >
+                <!-- <a> shrink-0 = jangan pernah menyusut saat ruang sempit ·
                rounded-full = sudut membulat penuh (pill/lingkaran) ·
                border = garis tepi 1px · border-neutral-200 = warna garis abu-abu muda ·
                bg-white = latar putih · px-3.5 = padding kiri-kanan 0.875rem ·
@@ -267,63 +392,92 @@
                font-medium = ketebalan 500 · text-neutral-600 = teks abu-abu agak gelap ·
                transition = animasi halus saat properti berubah ·
                hover:bg-neutral-50 = saat disorot: latar abu muda -->
-      <!-- <span> ml-1 = margin kiri 0.25rem · text-xs = ukuran huruf 0.75rem ·
+                <!-- <span> ml-1 = margin kiri 0.25rem · text-xs = ukuran huruf 0.75rem ·
                   text-neutral-400 = teks abu-abu muda -->
-      <a href="#" class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50">Transport <span class="ml-1 text-xs text-neutral-400">2</span></a>
-    </nav>
-    <!-- ================= BUKU BESAR =================
+                <a
+                    href="#"
+                    class="shrink-0 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-600 transition hover:bg-neutral-50"
+                    >Transport
+                    <span class="ml-1 text-xs text-neutral-400">2</span></a
+                >
+            </nav>
+            <!-- ================= BUKU BESAR =================
          Satu kartu, dua kelompok tanggal. Tidak ada yang berubah antara ponsel dan
          desktop kecuali: header kolom muncul, chip kategori keluar
          dari kolom deskripsi ke kolomnya sendiri, dan nominalnya melebar. -->
-    <!-- <section> mt-4 = margin atas 1rem · overflow-hidden = potong isi yang meluber ·
+            <!-- <section> mt-4 = margin atas 1rem · overflow-hidden = potong isi yang meluber ·
                    rounded-2xl = sudut 1rem · border = garis tepi 1px ·
                    border-neutral-200 = warna garis abu-abu muda · bg-white = latar putih ·
                    shadow-sm = bayangan halus -->
-    <section class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
-      <!-- header kolom: tabelnya hanya ada mulai sm -->
-      <!-- <div> hidden = display:none → disembunyikan ·
+            <section
+                class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm"
+            >
+                <!-- header kolom: tabelnya hanya ada mulai sm -->
+                <!-- <div> hidden = display:none → disembunyikan ·
                  items-center = rata tengah pada sumbu silang ·
                  gap-3 = jarak antar anak 0.75rem · px-4 = padding kiri-kanan 1rem ·
                  py-2 = padding atas-bawah 0.5rem · text-xs = ukuran huruf 0.75rem ·
                  font-semibold = ketebalan 600 · uppercase = huruf besar semua ·
                  tracking-wider = renggangkan antarhuruf ·
                  text-neutral-500 = teks abu-abu sedang · sm:flex = ≥640px: display:flex -->
-      <!-- <span> size-9 = sisi 2.25rem (lebar = tinggi) ·
+                <!-- <span> size-9 = sisi 2.25rem (lebar = tinggi) ·
                   shrink-0 = jangan pernah menyusut saat ruang sempit -->
-      <!-- <span> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
+                <!-- <span> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
                   flex-1 = ambil seluruh sisa ruang -->
-      <!-- <span> w-24 = lebar tetap 6rem ·
+                <!-- <span> w-24 = lebar tetap 6rem ·
                   shrink-0 = jangan pernah menyusut saat ruang sempit -->
-      <!-- <span> w-28 = lebar tetap 7rem ·
+                <!-- <span> w-28 = lebar tetap 7rem ·
                   shrink-0 = jangan pernah menyusut saat ruang sempit ·
                   text-right = rata kanan -->
-      <!-- <span> size-7 = sisi 1.75rem (lebar = tinggi) ·
+                <!-- <span> size-7 = sisi 1.75rem (lebar = tinggi) ·
                   shrink-0 = jangan pernah menyusut saat ruang sempit -->
-      <div class="hidden items-center gap-3 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-neutral-500 sm:flex"><span class="size-9 shrink-0"></span><span class="min-w-0 flex-1">Deskripsi</span><span class="w-24 shrink-0">Kategori</span><span class="w-28 shrink-0 text-right">Jumlah</span><span class="size-7 shrink-0"></span></div>
-      <!-- <ul> divide-y = garis pemisah antar anak berurutan ·
+                <div
+                    class="hidden items-center gap-3 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-neutral-500 sm:flex"
+                >
+                    <span class="size-9 shrink-0"></span
+                    ><span class="min-w-0 flex-1">Deskripsi</span
+                    ><span class="w-24 shrink-0">Kategori</span
+                    ><span class="w-28 shrink-0 text-right">Jumlah</span
+                    ><span class="size-7 shrink-0"></span>
+                </div>
+                <!-- <ul> divide-y = garis pemisah antar anak berurutan ·
                 divide-neutral-100 = warna garis pemisah abu-abu muda -->
-      <ul class="divide-y divide-neutral-100">
-        <!-- ---------- KELOMPOK: hari ini ---------- -->
-        <!-- <li> border-y = garis tepi atas dan bawah ·
+                <ul class="divide-y divide-neutral-100">
+                    <!-- ---------- KELOMPOK: hari ini ---------- -->
+                    <!-- <li> border-y = garis tepi atas dan bawah ·
                   border-neutral-100 = warna garis abu-abu sangat muda ·
                   bg-stone-50 = latar abu-hangat sangat muda -->
-        <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
+                    <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
                    items-center = rata tengah pada sumbu silang ·
                    justify-between = dorong anak ke dua ujung ·
                    gap-3 = jarak antar anak 0.75rem · px-3 = padding kiri-kanan 0.75rem ·
                    py-2 = padding atas-bawah 0.5rem · pr-11 = padding kanan 2.75rem ·
                    sm:px-4 = ≥640px: padding horizontal 1rem ·
                    sm:pr-14 = ≥640px: padding kanan 3.5rem -->
-        <!-- <h2> text-xs = ukuran huruf 0.75rem · font-semibold = ketebalan 600 ·
+                    <!-- <h2> text-xs = ukuran huruf 0.75rem · font-semibold = ketebalan 600 ·
                   uppercase = huruf besar semua ·
                   tracking-wider = renggangkan antarhuruf ·
                   text-neutral-500 = teks abu-abu sedang -->
-        <!-- <span> shrink-0 = jangan pernah menyusut saat ruang sempit ·
+                    <!-- <span> shrink-0 = jangan pernah menyusut saat ruang sempit ·
                     text-xs = ukuran huruf 0.75rem · font-medium = ketebalan 500 ·
                     tabular-nums = digit berlebar sama → kolom angka lurus ·
                     text-neutral-400 = teks abu-abu muda -->
-        <li class="border-y border-neutral-100 bg-stone-50"><div class="flex items-center justify-between gap-3 px-3 py-2 pr-11 sm:px-4 sm:pr-14"><h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Hari ini · 12 Mar</h2><span class="shrink-0 text-xs font-medium tabular-nums text-neutral-400">Rp 680.000</span></div></li>
-        <!-- <li> group = tandai induk sebagai grup → anak boleh bereaksi pada state induk ·
+                    <li class="border-y border-neutral-100 bg-stone-50">
+                        <div
+                            class="flex items-center justify-between gap-3 px-3 py-2 pr-11 sm:px-4 sm:pr-14"
+                        >
+                            <h2
+                                class="text-xs font-semibold uppercase tracking-wider text-neutral-500"
+                            >
+                                Hari ini · 12 Mar
+                            </h2>
+                            <span
+                                class="shrink-0 text-xs font-medium tabular-nums text-neutral-400"
+                                >Rp 680.000</span
+                            >
+                        </div>
+                    </li>
+                    <!-- <li> group = tandai induk sebagai grup → anak boleh bereaksi pada state induk ·
                   flex = display:flex → anak sejajar satu sumbu ·
                   items-center = rata tengah pada sumbu silang ·
                   gap-2 = jarak antar anak 0.5rem · px-3 = padding kiri-kanan 0.75rem ·
@@ -332,41 +486,59 @@
                   hover:bg-stone-50 = saat disorot: latar abu-hangat ·
                   sm:gap-3 = ≥640px: jarak antar anak 0.75rem ·
                   sm:px-4 = ≥640px: padding horizontal 1rem -->
-        <!-- <span> grid = display:grid · size-8 = sisi 2rem (lebar = tinggi) ·
+                    <!-- <span> grid = display:grid · size-8 = sisi 2rem (lebar = tinggi) ·
                     shrink-0 = jangan pernah menyusut saat ruang sempit ·
                     place-items-center = isi grid rata tengah dua arah ·
                     rounded-xl = sudut 0.75rem · bg-amber-50 = latar kuning sangat muda ·
                     text-sm = ukuran huruf 0.875rem · text-amber-700 = teks kuning tua ·
                     ring-1 = cincin luar 1px · ring-amber-100 = warna cincin kuning muda ·
                     sm:size-9 = ≥640px: sisi 2.25rem · sm:text-base = ≥640px: huruf 1rem -->
-        <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
+                    <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
                    flex-1 = ambil seluruh sisa ruang -->
-        <!-- <p> truncate = potong satu baris + elipsis ·
+                    <!-- <p> truncate = potong satu baris + elipsis ·
                  text-sm = ukuran huruf 0.875rem · font-medium = ketebalan 500 ·
                  leading-snug = jarak baris rapat (1.375) ·
                  text-neutral-900 = teks hampir hitam -->
-        <!-- <p> mt-0.5 = margin atas 0.125rem · truncate = potong satu baris + elipsis ·
+                    <!-- <p> mt-0.5 = margin atas 0.125rem · truncate = potong satu baris + elipsis ·
                  text-xs = ukuran huruf 0.75rem · text-neutral-500 = teks abu-abu sedang ·
                  sm:hidden = ≥640px: sembunyikan -->
-        <li class="group flex items-center gap-2 px-3 py-3 transition hover:bg-stone-50 sm:gap-3 sm:px-4"><span class="grid size-8 shrink-0 place-items-center rounded-xl bg-amber-50 text-sm text-amber-700 ring-1 ring-amber-100 sm:size-9 sm:text-base">☕</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium leading-snug text-neutral-900">Kopi susu, Dago</p><p class="mt-0.5 truncate text-xs text-neutral-500 sm:hidden">Makan · tunai</p></div>
-          <!-- <span> hidden = display:none → disembunyikan · w-24 = lebar tetap 6rem ·
+                    <li
+                        class="group flex items-center gap-2 px-3 py-3 transition hover:bg-stone-50 sm:gap-3 sm:px-4"
+                    >
+                        <span
+                            class="grid size-8 shrink-0 place-items-center rounded-xl bg-amber-50 text-sm text-amber-700 ring-1 ring-amber-100 sm:size-9 sm:text-base"
+                            >☕</span
+                        >
+                        <div class="min-w-0 flex-1">
+                            <p
+                                class="truncate text-sm font-medium leading-snug text-neutral-900"
+                            >
+                                Kopi susu, Dago
+                            </p>
+                            <p
+                                class="mt-0.5 truncate text-xs text-neutral-500 sm:hidden"
+                            >
+                                Makan · tunai
+                            </p>
+                        </div>
+                        <!-- <span> hidden = display:none → disembunyikan · w-24 = lebar tetap 6rem ·
                       shrink-0 = jangan pernah menyusut saat ruang sempit ·
                       sm:block = ≥640px: tampilkan sebagai block -->
-          <!-- <span> inline-block = display:inline-block → bisa diberi padding ·
+                        <!-- <span> inline-block = display:inline-block → bisa diberi padding ·
                       rounded = sudut 0.25rem · bg-amber-50 = latar kuning sangat muda ·
                       px-1.5 = padding kiri-kanan 0.375rem ·
                       py-0.5 = padding atas-bawah 0.125rem ·
                       text-xs = ukuran huruf 0.75rem · font-medium = ketebalan 500 ·
                       text-amber-700 = teks kuning tua -->
-          <!-- <span> w-16 = lebar tetap 4rem ·
+                        <!-- <span> w-16 = lebar tetap 4rem ·
                       shrink-0 = jangan pernah menyusut saat ruang sempit ·
                       text-right = rata kanan · text-sm = ukuran huruf 0.875rem ·
                       tabular-nums = digit berlebar sama → kolom angka lurus ·
                       sm:w-28 = ≥640px: lebar tetap 7rem -->
-          <!-- <span> text-neutral-400 = teks abu-abu muda -->
-          <!-- <span> font-semibold = ketebalan 600 ·
+                        <!-- <span> text-neutral-400 = teks abu-abu muda -->
+                        <!-- <span> font-semibold = ketebalan 600 ·
                       text-neutral-900 = teks hampir hitam -->
-          <!-- <button> grid = display:grid · size-6 = sisi 1.5rem (lebar = tinggi) ·
+                        <!-- <button> grid = display:grid · size-6 = sisi 1.5rem (lebar = tinggi) ·
                         shrink-0 = jangan pernah menyusut saat ruang sempit ·
                         place-items-center = isi grid rata tengah dua arah ·
                         rounded-lg = sudut 0.5rem · text-xs = ukuran huruf 0.75rem ·
@@ -378,28 +550,60 @@
                         focus-visible:ring-4 = fokus keyboard: cincin 4px ·
                         focus-visible:ring-red-500/20 = cincin fokus merah 20% ·
                         focus-visible:outline-none = buang garis fokus bawaan browser -->
-          <span class="hidden w-24 shrink-0 sm:block"><span class="inline-block rounded bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-700">Makan</span></span><span class="w-16 shrink-0 text-right text-sm tabular-nums sm:w-28"><span class="text-neutral-400">−</span><span class="font-semibold text-neutral-900">45.000</span></span><button type="button" aria-label="Hapus Kopi susu, Dago" class="grid size-6 shrink-0 place-items-center rounded-lg text-xs text-neutral-300 sm:size-7 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-4 focus-visible:ring-red-500/20 focus-visible:outline-none">✕</button></li>
-        <!-- ---------- KELOMPOK: kemarin ---------- -->
-        <!-- <li> border-y = garis tepi atas dan bawah ·
+                        <span class="hidden w-24 shrink-0 sm:block"
+                            ><span
+                                class="inline-block rounded bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-700"
+                                >Makan</span
+                            ></span
+                        ><span
+                            class="w-16 shrink-0 text-right text-sm tabular-nums sm:w-28"
+                            ><span class="text-neutral-400">−</span
+                            ><span class="font-semibold text-neutral-900"
+                                >45.000</span
+                            ></span
+                        ><button
+                            type="button"
+                            aria-label="Hapus Kopi susu, Dago"
+                            class="grid size-6 shrink-0 place-items-center rounded-lg text-xs text-neutral-300 sm:size-7 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-4 focus-visible:ring-red-500/20 focus-visible:outline-none"
+                        >
+                            ✕
+                        </button>
+                    </li>
+                    <!-- ---------- KELOMPOK: kemarin ---------- -->
+                    <!-- <li> border-y = garis tepi atas dan bawah ·
                   border-neutral-100 = warna garis abu-abu sangat muda ·
                   bg-stone-50 = latar abu-hangat sangat muda -->
-        <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
+                    <!-- <div> flex = display:flex → anak sejajar satu sumbu ·
                    items-center = rata tengah pada sumbu silang ·
                    justify-between = dorong anak ke dua ujung ·
                    gap-3 = jarak antar anak 0.75rem · px-3 = padding kiri-kanan 0.75rem ·
                    py-2 = padding atas-bawah 0.5rem · pr-11 = padding kanan 2.75rem ·
                    sm:px-4 = ≥640px: padding horizontal 1rem ·
                    sm:pr-14 = ≥640px: padding kanan 3.5rem -->
-        <!-- <h2> text-xs = ukuran huruf 0.75rem · font-semibold = ketebalan 600 ·
+                    <!-- <h2> text-xs = ukuran huruf 0.75rem · font-semibold = ketebalan 600 ·
                   uppercase = huruf besar semua ·
                   tracking-wider = renggangkan antarhuruf ·
                   text-neutral-500 = teks abu-abu sedang -->
-        <!-- <span> shrink-0 = jangan pernah menyusut saat ruang sempit ·
+                    <!-- <span> shrink-0 = jangan pernah menyusut saat ruang sempit ·
                     text-xs = ukuran huruf 0.75rem · font-medium = ketebalan 500 ·
                     tabular-nums = digit berlebar sama → kolom angka lurus ·
                     text-neutral-400 = teks abu-abu muda -->
-        <li class="border-y border-neutral-100 bg-stone-50"><div class="flex items-center justify-between gap-3 px-3 py-2 pr-11 sm:px-4 sm:pr-14"><h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Kemarin · 11 Mar</h2><span class="shrink-0 text-xs font-medium tabular-nums text-neutral-400">Rp 60.000</span></div></li>
-        <!-- <li> group = tandai induk sebagai grup → anak boleh bereaksi pada state induk ·
+                    <li class="border-y border-neutral-100 bg-stone-50">
+                        <div
+                            class="flex items-center justify-between gap-3 px-3 py-2 pr-11 sm:px-4 sm:pr-14"
+                        >
+                            <h2
+                                class="text-xs font-semibold uppercase tracking-wider text-neutral-500"
+                            >
+                                Kemarin · 11 Mar
+                            </h2>
+                            <span
+                                class="shrink-0 text-xs font-medium tabular-nums text-neutral-400"
+                                >Rp 60.000</span
+                            >
+                        </div>
+                    </li>
+                    <!-- <li> group = tandai induk sebagai grup → anak boleh bereaksi pada state induk ·
                   flex = display:flex → anak sejajar satu sumbu ·
                   items-center = rata tengah pada sumbu silang ·
                   gap-2 = jarak antar anak 0.5rem · px-3 = padding kiri-kanan 0.75rem ·
@@ -408,7 +612,7 @@
                   hover:bg-stone-50 = saat disorot: latar abu-hangat ·
                   sm:gap-3 = ≥640px: jarak antar anak 0.75rem ·
                   sm:px-4 = ≥640px: padding horizontal 1rem -->
-        <!-- <span> grid = display:grid · size-8 = sisi 2rem (lebar = tinggi) ·
+                    <!-- <span> grid = display:grid · size-8 = sisi 2rem (lebar = tinggi) ·
                     shrink-0 = jangan pernah menyusut saat ruang sempit ·
                     place-items-center = isi grid rata tengah dua arah ·
                     rounded-xl = sudut 0.75rem · bg-sky-50 = latar biru sangat muda ·
@@ -416,34 +620,52 @@
                     text-sky-700 = teks biru langit tua · ring-1 = cincin luar 1px ·
                     ring-sky-100 = warna cincin biru muda ·
                     sm:size-9 = ≥640px: sisi 2.25rem · sm:text-base = ≥640px: huruf 1rem -->
-        <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
+                    <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
                    flex-1 = ambil seluruh sisa ruang -->
-        <!-- <p> truncate = potong satu baris + elipsis ·
+                    <!-- <p> truncate = potong satu baris + elipsis ·
                  text-sm = ukuran huruf 0.875rem · font-medium = ketebalan 500 ·
                  leading-snug = jarak baris rapat (1.375) ·
                  text-neutral-900 = teks hampir hitam -->
-        <!-- <p> mt-0.5 = margin atas 0.125rem · truncate = potong satu baris + elipsis ·
+                    <!-- <p> mt-0.5 = margin atas 0.125rem · truncate = potong satu baris + elipsis ·
                  text-xs = ukuran huruf 0.75rem · text-neutral-500 = teks abu-abu sedang ·
                  sm:hidden = ≥640px: sembunyikan -->
-        <li class="group flex items-center gap-2 px-3 py-3 transition hover:bg-stone-50 sm:gap-3 sm:px-4"><span class="grid size-8 shrink-0 place-items-center rounded-xl bg-sky-50 text-sm text-sky-700 ring-1 ring-sky-100 sm:size-9 sm:text-base">⇄</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium leading-snug text-neutral-900">Shell, Pasteur — tangki penuh</p><p class="mt-0.5 truncate text-xs text-neutral-500 sm:hidden">Transport · debit</p></div>
-          <!-- <span> hidden = display:none → disembunyikan · w-24 = lebar tetap 6rem ·
+                    <li
+                        class="group flex items-center gap-2 px-3 py-3 transition hover:bg-stone-50 sm:gap-3 sm:px-4"
+                    >
+                        <span
+                            class="grid size-8 shrink-0 place-items-center rounded-xl bg-sky-50 text-sm text-sky-700 ring-1 ring-sky-100 sm:size-9 sm:text-base"
+                            >⇄</span
+                        >
+                        <div class="min-w-0 flex-1">
+                            <p
+                                class="truncate text-sm font-medium leading-snug text-neutral-900"
+                            >
+                                Shell, Pasteur — tangki penuh
+                            </p>
+                            <p
+                                class="mt-0.5 truncate text-xs text-neutral-500 sm:hidden"
+                            >
+                                Transport · debit
+                            </p>
+                        </div>
+                        <!-- <span> hidden = display:none → disembunyikan · w-24 = lebar tetap 6rem ·
                       shrink-0 = jangan pernah menyusut saat ruang sempit ·
                       sm:block = ≥640px: tampilkan sebagai block -->
-          <!-- <span> inline-block = display:inline-block → bisa diberi padding ·
+                        <!-- <span> inline-block = display:inline-block → bisa diberi padding ·
                       rounded = sudut 0.25rem · bg-sky-50 = latar biru sangat muda ·
                       px-1.5 = padding kiri-kanan 0.375rem ·
                       py-0.5 = padding atas-bawah 0.125rem ·
                       text-xs = ukuran huruf 0.75rem · font-medium = ketebalan 500 ·
                       text-sky-700 = teks biru langit tua -->
-          <!-- <span> w-16 = lebar tetap 4rem ·
+                        <!-- <span> w-16 = lebar tetap 4rem ·
                       shrink-0 = jangan pernah menyusut saat ruang sempit ·
                       text-right = rata kanan · text-sm = ukuran huruf 0.875rem ·
                       tabular-nums = digit berlebar sama → kolom angka lurus ·
                       sm:w-28 = ≥640px: lebar tetap 7rem -->
-          <!-- <span> text-neutral-400 = teks abu-abu muda -->
-          <!-- <span> font-semibold = ketebalan 600 ·
+                        <!-- <span> text-neutral-400 = teks abu-abu muda -->
+                        <!-- <span> font-semibold = ketebalan 600 ·
                       text-neutral-900 = teks hampir hitam -->
-          <!-- <button> grid = display:grid · size-6 = sisi 1.5rem (lebar = tinggi) ·
+                        <!-- <button> grid = display:grid · size-6 = sisi 1.5rem (lebar = tinggi) ·
                         shrink-0 = jangan pernah menyusut saat ruang sempit ·
                         place-items-center = isi grid rata tengah dua arah ·
                         rounded-lg = sudut 0.5rem · text-xs = ukuran huruf 0.75rem ·
@@ -455,36 +677,64 @@
                         focus-visible:ring-4 = fokus keyboard: cincin 4px ·
                         focus-visible:ring-red-500/20 = cincin fokus merah 20% ·
                         focus-visible:outline-none = buang garis fokus bawaan browser -->
-          <span class="hidden w-24 shrink-0 sm:block"><span class="inline-block rounded bg-sky-50 px-1.5 py-0.5 text-xs font-medium text-sky-700">Transport</span></span><span class="w-16 shrink-0 text-right text-sm tabular-nums sm:w-28"><span class="text-neutral-400">−</span><span class="font-semibold text-neutral-900">350.000</span></span><button type="button" aria-label="Hapus Shell, Pasteur" class="grid size-6 shrink-0 place-items-center rounded-lg text-xs text-neutral-300 sm:size-7 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-4 focus-visible:ring-red-500/20 focus-visible:outline-none">✕</button></li>
-      </ul>
-    </section>
-    <!-- ================= CONTOH CSS-ONLY =================
+                        <span class="hidden w-24 shrink-0 sm:block"
+                            ><span
+                                class="inline-block rounded bg-sky-50 px-1.5 py-0.5 text-xs font-medium text-sky-700"
+                                >Transport</span
+                            ></span
+                        ><span
+                            class="w-16 shrink-0 text-right text-sm tabular-nums sm:w-28"
+                            ><span class="text-neutral-400">−</span
+                            ><span class="font-semibold text-neutral-900"
+                                >350.000</span
+                            ></span
+                        ><button
+                            type="button"
+                            aria-label="Hapus Shell, Pasteur"
+                            class="grid size-6 shrink-0 place-items-center rounded-lg text-xs text-neutral-300 sm:size-7 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-4 focus-visible:ring-red-500/20 focus-visible:outline-none"
+                        >
+                            ✕
+                        </button>
+                    </li>
+                </ul>
+            </section>
+            <!-- ================= CONTOH CSS-ONLY =================
          Satu-satunya hal di halaman ini yang benar-benar merespons klik.
          `peer-checked` mewarnai kotaknya (saudara), `group-has-checked/task`
          menjangkau judulnya walaupun bersarang (turunan). -->
-    <!-- <section> mt-6 = margin atas 1.5rem · rounded-2xl = sudut 1rem ·
+            <!-- <section> mt-6 = margin atas 1.5rem · rounded-2xl = sudut 1rem ·
                    border = garis tepi 1px · border-dashed = gaya garis putus-putus ·
                    border-neutral-300 = warna garis abu-abu sedang · bg-white = latar putih ·
                    p-4 = padding 1rem · sm:p-5 = ≥640px: padding 1.25rem -->
-    <!-- <p> text-xs = ukuran huruf 0.75rem · font-semibold = ketebalan 600 ·
+            <!-- <p> text-xs = ukuran huruf 0.75rem · font-semibold = ketebalan 600 ·
              uppercase = huruf besar semua ·
              tracking-widest = renggangkan antarhuruf paling lebar ·
              text-neutral-400 = teks abu-abu muda -->
-    <!-- <h2> mt-1 = margin atas 0.25rem · text-base = ukuran huruf 1rem ·
+            <!-- <h2> mt-1 = margin atas 0.25rem · text-base = ukuran huruf 1rem ·
               font-semibold = ketebalan 600 -->
-    <section class="mt-6 rounded-2xl border border-dashed border-neutral-300 bg-white p-4 sm:p-5"><p class="text-xs font-semibold uppercase tracking-widest text-neutral-400">Contoh · tagihan terbagi</p><h2 class="mt-1 text-base font-semibold">Centang baris untuk menandai sudah dibayar</h2>
-      <!-- <ul> mt-3 = margin atas 0.75rem · divide-y = garis pemisah antar anak berurutan ·
+            <section
+                class="mt-6 rounded-2xl border border-dashed border-neutral-300 bg-white p-4 sm:p-5"
+            >
+                <p
+                    class="text-xs font-semibold uppercase tracking-widest text-neutral-400"
+                >
+                    Contoh · tagihan terbagi
+                </p>
+                <h2 class="mt-1 text-base font-semibold">
+                    Centang baris untuk menandai sudah dibayar
+                </h2>
+                <!-- <ul> mt-3 = margin atas 0.75rem · divide-y = garis pemisah antar anak berurutan ·
                 divide-neutral-100 = warna garis pemisah abu-abu muda -->
-      <ul class="mt-3 divide-y divide-neutral-100">
-        <!-- <label> group/task = beri nama grup 'task' agar beberapa grup bisa hidup berdampingan ·
+                <ul class="mt-3 divide-y divide-neutral-100">
+                    <!-- <label> group/task = beri nama grup 'task' agar beberapa grup bisa hidup berdampingan ·
                      flex = display:flex → anak sejajar satu sumbu ·
                      cursor-pointer = kursor berubah jadi tangan ·
                      items-center = rata tengah pada sumbu silang ·
                      gap-3 = jarak antar anak 0.75rem ·
                      py-3 = padding atas-bawah 0.75rem -->
-        <!-- <input> peer = tandai input ini sebagai kembar → saudaranya bisa bereaksi ·
+                    <!-- <input> peer = tandai input ini sebagai kembar → saudaranya bisa bereaksi ·
                      sr-only = sembunyikan visual, tetap terbaca pembaca layar -->
-        <!-- <span> grid = display:grid · size-5 = sisi 1.25rem (lebar = tinggi) ·
+                    <!-- <span> grid = display:grid · size-5 = sisi 1.25rem (lebar = tinggi) ·
                     shrink-0 = jangan pernah menyusut saat ruang sempit ·
                     place-items-center = isi grid rata tengah dua arah ·
                     rounded-md = sudut 0.375rem · border-2 = garis tepi 2px ·
@@ -497,37 +747,80 @@
                     peer-checked:text-white = saat dicentang: tanda ✓ jadi putih ·
                     peer-focus-visible:ring-4 = saat fokus keyboard: cincin 4px ·
                     peer-focus-visible:ring-emerald-500/30 = warna cincin fokus hijau 30% -->
-        <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
+                    <!-- <div> min-w-0 = izinkan menyusut di bawah lebar isi → truncate/line-clamp bekerja ·
                    flex-1 = ambil seluruh sisa ruang -->
-        <!-- <p> truncate = potong satu baris + elipsis ·
+                    <!-- <p> truncate = potong satu baris + elipsis ·
                  text-sm = ukuran huruf 0.875rem · font-medium = ketebalan 500 ·
                  text-neutral-900 = teks hampir hitam ·
                  transition = animasi halus saat properti berubah ·
                  group-has-checked/task:text-neutral-400 = grup berisi input tercentang → judul jadi abu-abu ·
                  group-has-checked/task:line-through = grup berisi input tercentang → judul dicoret -->
-        <!-- <p> mt-0.5 = margin atas 0.125rem · text-xs = ukuran huruf 0.75rem ·
+                    <!-- <p> mt-0.5 = margin atas 0.125rem · text-xs = ukuran huruf 0.75rem ·
                  text-neutral-500 = teks abu-abu sedang -->
-        <!-- <span> shrink-0 = jangan pernah menyusut saat ruang sempit ·
+                    <!-- <span> shrink-0 = jangan pernah menyusut saat ruang sempit ·
                     text-sm = ukuran huruf 0.875rem · font-semibold = ketebalan 600 ·
                     tabular-nums = digit berlebar sama → kolom angka lurus ·
                     text-neutral-900 = teks hampir hitam ·
                     transition = animasi halus saat properti berubah ·
                     group-has-checked/task:text-neutral-400 = grup berisi input tercentang → judul jadi abu-abu -->
-        <li><label class="group/task flex cursor-pointer items-center gap-3 py-3"><input type="checkbox" class="peer sr-only" checked /><span class="grid size-5 shrink-0 place-items-center rounded-md border-2 border-neutral-300 text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/30">✓</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through">Belanja, dibayar kantor</p><p class="mt-0.5 text-xs text-neutral-500">Diganti 10 Mar</p></div><span class="shrink-0 text-sm font-semibold tabular-nums text-neutral-900 transition group-has-checked/task:text-neutral-400">−285.000</span></label></li>
-      </ul>
-    </section>
-    <!-- ================= FOOTER ================= -->
-    <!-- <footer> flex = display:flex → anak sejajar satu sumbu ·
+                    <li>
+                        <label
+                            class="group/task flex cursor-pointer items-center gap-3 py-3"
+                            ><input
+                                type="checkbox"
+                                class="peer sr-only"
+                                checked
+                            /><span
+                                class="grid size-5 shrink-0 place-items-center rounded-md border-2 border-neutral-300 text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/30"
+                                >✓</span
+                            >
+                            <div class="min-w-0 flex-1">
+                                <p
+                                    class="truncate text-sm font-medium text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through"
+                                >
+                                    Belanja, dibayar kantor
+                                </p>
+                                <p class="mt-0.5 text-xs text-neutral-500">
+                                    Diganti 10 Mar
+                                </p>
+                            </div>
+                            <span
+                                class="shrink-0 text-sm font-semibold tabular-nums text-neutral-900 transition group-has-checked/task:text-neutral-400"
+                                >−285.000</span
+                            ></label
+                        >
+                    </li>
+                </ul>
+            </section>
+            <!-- ================= FOOTER ================= -->
+            <!-- <footer> flex = display:flex → anak sejajar satu sumbu ·
                   items-center = rata tengah pada sumbu silang ·
                   justify-between = dorong anak ke dua ujung · gap-4 = jarak antar anak 1rem ·
                   py-6 = padding atas-bawah 1.5rem · text-sm = ukuran huruf 0.875rem -->
-    <!-- <p> text-neutral-500 = teks abu-abu sedang -->
-    <!-- <span> font-semibold = ketebalan 600 · text-neutral-900 = teks hampir hitam -->
-    <!-- <span> font-semibold = ketebalan 600 · text-neutral-900 = teks hampir hitam -->
-    <!-- <button> font-medium = ketebalan 500 · text-neutral-400 = teks abu-abu muda ·
+            <!-- <p> text-neutral-500 = teks abu-abu sedang -->
+            <!-- <span> font-semibold = ketebalan 600 · text-neutral-900 = teks hampir hitam -->
+            <!-- <span> font-semibold = ketebalan 600 · text-neutral-900 = teks hampir hitam -->
+            <!-- <button> font-medium = ketebalan 500 · text-neutral-400 = teks abu-abu muda ·
                   transition = animasi halus saat properti berubah ·
                   hover:text-red-600 = saat disorot: teks jadi merah -->
-    <footer class="flex items-center justify-between gap-4 py-6 text-sm"><p class="text-neutral-500"><span class="font-semibold text-neutral-900">9</span> catatan · <span class="font-semibold text-neutral-900">Rp 1.200.000</span> keluar</p><button type="button" class="font-medium text-neutral-400 transition hover:text-red-600">Hapus semua</button></footer>
-  </div>
-</body>
+            <footer
+                class="flex items-center justify-between gap-4 py-6 text-sm"
+            >
+                <p class="text-neutral-500">
+                    <span class="font-semibold text-neutral-900">9</span>
+                    catatan ·
+                    <span class="font-semibold text-neutral-900"
+                        >Rp 1.200.000</span
+                    >
+                    keluar
+                </p>
+                <button
+                    type="button"
+                    class="font-medium text-neutral-400 transition hover:text-red-600"
+                >
+                    Hapus semua
+                </button>
+            </footer>
+        </div>
+    </body>
 </html>
