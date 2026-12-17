@@ -6,6 +6,24 @@
   <title>21 · Pencatat Pengeluaran</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
+<!--
+  PROYEK 21 — PENCATAT PENGELUARAN
+  Konsep: satu angka adalah bintangnya — sisanya pendukung baginya
+            · bilah anggaran dari utility lebar pecahan (w-3/5, tanpa atribut style)
+            · daftar ponsel yang menjadi tabel buku besar di sm: baris yang sama,
+              kolom berlebar tetap (w-24 / w-28) dibangun dengan flex + flex-1
+            · min-w-0 pada deskripsi, shrink-0 pada nominal dan tanda ✕
+            · tabular-nums agar digit sejajar dari kolom ke kolom
+            · satu state CSS-only sungguhan: group-has-checked meredupkan tagihan terbagi
+
+  Batas yang jujur, sama seperti berkas lain di sini: menambah pengeluaran dan
+  menghapusnya butuh JavaScript dan penyimpanan. Formulir dan tanda ✕ di bawah adalah
+  kerangka layar itu — kelasnya yang kamu simpan, kabelnya yang kamu tambah.
+  Semua yang bisa kamu lihat adalah keputusan Tailwind yang bekerja.
+
+  Satu interaksi yang BENAR-BENAR nyata ada di bawah: checkbox per baris,
+  `peer-checked` mewarnai kotaknya, `group-has-checked` menjangkau turun ke teksnya.
+-->
 <body class="min-h-dvh bg-stone-100 text-neutral-900 antialiased sm:py-10">
   <div class="mx-auto w-full max-w-2xl px-4 sm:px-6">
     <!-- ================= HEADER ================= -->
@@ -63,6 +81,16 @@
         <li class="border-y border-neutral-100 bg-stone-50"><div class="flex items-center justify-between gap-3 px-3 py-2 pr-11 sm:px-4 sm:pr-14"><h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Kemarin · 11 Mar</h2><span class="shrink-0 text-xs font-medium tabular-nums text-neutral-400">Rp 60.000</span></div></li>
         <li class="group flex items-center gap-2 px-3 py-3 transition hover:bg-stone-50 sm:gap-3 sm:px-4"><span class="grid size-8 shrink-0 place-items-center rounded-xl bg-sky-50 text-sm text-sky-700 ring-1 ring-sky-100 sm:size-9 sm:text-base">⇄</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium leading-snug text-neutral-900">Shell, Pasteur — tangki penuh</p><p class="mt-0.5 truncate text-xs text-neutral-500 sm:hidden">Transport · debit</p></div>
           <span class="hidden w-24 shrink-0 sm:block"><span class="inline-block rounded bg-sky-50 px-1.5 py-0.5 text-xs font-medium text-sky-700">Transport</span></span><span class="w-16 shrink-0 text-right text-sm tabular-nums sm:w-28"><span class="text-neutral-400">−</span><span class="font-semibold text-neutral-900">350.000</span></span><button type="button" aria-label="Hapus Shell, Pasteur" class="grid size-6 shrink-0 place-items-center rounded-lg text-xs text-neutral-300 sm:size-7 transition hover:bg-red-50 hover:text-red-600 focus-visible:ring-4 focus-visible:ring-red-500/20 focus-visible:outline-none">✕</button></li>
+      </ul>
+    </section>
+    <!-- ================= CONTOH CSS-ONLY =================
+         Satu-satunya hal di halaman ini yang benar-benar merespons klik.
+         `peer-checked` mewarnai kotaknya (saudara), `group-has-checked/task`
+         menjangkau judulnya walaupun bersarang (turunan). -->
+    <section class="mt-6 rounded-2xl border border-dashed border-neutral-300 bg-white p-4 sm:p-5"><p class="text-xs font-semibold uppercase tracking-widest text-neutral-400">Contoh · tagihan terbagi</p><h2 class="mt-1 text-base font-semibold">Centang baris untuk menandai sudah dibayar</h2>
+      <p class="mt-1 text-sm leading-relaxed text-neutral-500">Tanpa JavaScript. Checkbox sungguhan, kotak <code class="whitespace-nowrap rounded bg-stone-100 px-1 text-xs">peer-checked</code> dan judul <code class="whitespace-nowrap rounded bg-stone-100 px-1 text-xs">group-has-checked</code>.</p>
+      <ul class="mt-3 divide-y divide-neutral-100">
+        <li><label class="group/task flex cursor-pointer items-center gap-3 py-3"><input type="checkbox" class="peer sr-only" checked /><span class="grid size-5 shrink-0 place-items-center rounded-md border-2 border-neutral-300 text-xs font-bold text-transparent transition peer-checked:border-emerald-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-emerald-500/30">✓</span><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-neutral-900 transition group-has-checked/task:text-neutral-400 group-has-checked/task:line-through">Belanja, dibayar kantor</p><p class="mt-0.5 text-xs text-neutral-500">Diganti 10 Mar</p></div><span class="shrink-0 text-sm font-semibold tabular-nums text-neutral-900 transition group-has-checked/task:text-neutral-400">−285.000</span></label></li>
       </ul>
     </section>
     <!-- ================= FOOTER ================= -->
