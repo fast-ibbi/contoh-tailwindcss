@@ -6,28 +6,6 @@
   <title>11 · Aplikasi Daftar Tugas</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<!--
-  PROYEK 11 — APLIKASI DAFTAR TUGAS
-  Konsep: checkbox sungguhan, ditata dengan peer-checked: — tanpa JavaScript
-            · status formulir dengan focus: / placeholder:
-            · bilah progres dari utility lebar
-            · tampilan kosong yang hanya muncul di satu bagian
-            · min-w-0 + truncate pada judul tugas
-
-  Trik checkbox-nya, lengkap:
-      <label class="group/task">
-        <input type="checkbox" class="peer sr-only" />
-        <span class="... peer-checked:bg-emerald-500 peer-checked:text-white">✓</span>
-        <div><p class="group-has-checked/task:line-through">…</p></div>
-      </label>
-
-  Dua varian, dua tugas — inilah satu-satunya hal halus di berkas ini:
-    peer-checked:        menjangkau SAUDARA setelah input. Kotak centang adalah
-                         saudaranya, jadi berhasil.
-    group-has-checked:   :has() pada seluruh label, jadi menjangkau judul walaupun
-                         judulnya bersarang dua tingkat.
-  Tukar keduanya dan barisnya jadi setengah tertata — bug lima menit yang layak ditemui sekali.
--->
 <body>
   <div>
 

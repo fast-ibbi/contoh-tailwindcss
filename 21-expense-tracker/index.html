@@ -6,24 +6,6 @@
   <title>21 · Pencatat Pengeluaran</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<!--
-  PROYEK 21 — PENCATAT PENGELUARAN
-  Konsep: satu angka adalah bintangnya — sisanya pendukung baginya
-            · bilah anggaran dari utility lebar pecahan (w-3/5, tanpa atribut style)
-            · daftar ponsel yang menjadi tabel buku besar di sm: baris yang sama,
-              kolom berlebar tetap (w-24 / w-28) dibangun dengan flex + flex-1
-            · min-w-0 pada deskripsi, shrink-0 pada nominal dan tanda ✕
-            · tabular-nums agar digit sejajar dari kolom ke kolom
-            · satu state CSS-only sungguhan: group-has-checked meredupkan tagihan terbagi
-
-  Batas yang jujur, sama seperti berkas lain di sini: menambah pengeluaran dan
-  menghapusnya butuh JavaScript dan penyimpanan. Formulir dan tanda ✕ di bawah adalah
-  kerangka layar itu — kelasnya yang kamu simpan, kabelnya yang kamu tambah.
-  Semua yang bisa kamu lihat adalah keputusan Tailwind yang bekerja.
-
-  Satu interaksi yang BENAR-BENAR nyata ada di bawah: checkbox per baris,
-  `peer-checked` mewarnai kotaknya, `group-has-checked` menjangkau turun ke teksnya.
--->
 <body>
   <div>
     <!-- ================= HEADER ================= -->
@@ -88,7 +70,6 @@
          `peer-checked` mewarnai kotaknya (saudara), `group-has-checked/task`
          menjangkau judulnya walaupun bersarang (turunan). -->
     <section><p>Contoh · tagihan terbagi</p><h2>Centang baris untuk menandai sudah dibayar</h2>
-      <p>Tanpa JavaScript. Checkbox sungguhan, kotak <code>peer-checked</code> dan judul <code>group-has-checked</code>.</p>
       <ul>
         <li><label><input type="checkbox" checked /><span>✓</span><div><p>Belanja, dibayar kantor</p><p>Diganti 10 Mar</p></div><span>−285.000</span></label></li>
       </ul>
